@@ -1,0 +1,82 @@
+{
+  "projectType": "general",
+  "projectName": "Dracula for tmux",
+  "projectDescription": "A dark theme plugin for tmux with extensive customization options and modular widgets.",
+  "theme": "aspen",
+  "primaryColor": "#bd93f9",
+  "lightColor": "#ff79c6",
+  "darkColor": "#6272a4",
+  "navigation": {
+    "groups": [
+      {
+        "group": "Getting Started",
+        "pages": [
+          "introduction",
+          "installation",
+          "quickstart"
+        ]
+      },
+      {
+        "group": "Configuration",
+        "pages": [
+          "configuration/overview",
+          "configuration/status-bar",
+          "configuration/powerline",
+          "configuration/left-icon"
+        ]
+      },
+      {
+        "group": "Color Theming",
+        "pages": [
+          "theming/overview",
+          "theming/custom-colors",
+          "theming/catppuccin",
+          "theming/gruvbox",
+          "theming/tomorrow-night"
+        ]
+      },
+      {
+        "group": "Widgets",
+        "pages": [
+          "widgets/overview",
+          "widgets/system",
+          "widgets/network",
+          "widgets/version-control",
+          "widgets/media",
+          "widgets/cloud",
+          "widgets/custom"
+        ]
+      },
+      {
+        "group": "Reference",
+        "pages": [
+          "reference/all-widgets",
+          "reference/troubleshooting",
+          "reference/contributing"
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Extensive plugin system with 40+ modular widgets",
+    "Full color theming with support for Dracula, Catppuccin, Gruvbox themes",
+    "Powerline and NerdFont icon support",
+    "Git/Mercurial/Fossil version control integration",
+    "System monitoring (CPU, RAM, GPU, temperature, battery)",
+    "Network information (bandwidth, VPN, public IP, ping)",
+    "Media player integration (Spotify, MPC, Playerctl)",
+    "Kubernetes context display",
+    "Customizable status bar with responsive layout"
+  ],
+  "publicApiSurface": [
+    "@dracula-plugins - Main plugin configuration",
+    "@dracula-show-powerline - Enable powerline symbols",
+    "@dracula-refresh-rate - Status bar refresh rate",
+    "@dracula-colors - Override color variables",
+    "@dracula-[plugin-name]-colors - Per-plugin color customization",
+    "@dracula-show-flags - Enable window flags",
+    "@dracula-border-contrast - High contrast pane borders",
+    "@dracula-show-left-icon - Customize left icon",
+    "custom:script-name - Custom plugin support"
+  ]
+}
