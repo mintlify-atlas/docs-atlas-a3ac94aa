@@ -1,0 +1,458 @@
+---
+title: Contributing
+description: How to contribute to Dracula tmux development
+---
+
+Thank you for your interest in contributing to Dracula tmux! This guide will help you get started with contributing code, reporting bugs, suggesting features, and more.
+
+## Ways to contribute
+
+There are many ways to contribute to Dracula tmux:
+
+- Report bugs and issues
+- Suggest new features or widgets
+- Improve documentation
+- Submit bug fixes
+- Add new widgets
+- Improve existing widgets
+- Review pull requests
+- Help other users in discussions
+
+## Getting started
+
+<Steps>
+  <Step title="Fork the repository">
+    Visit the [Dracula tmux GitHub repository](https://github.com/dracula/tmux) and click the "Fork" button to create your own copy.
+  </Step>
+
+  <Step title="Clone your fork">
+    ```bash
+    git clone https://github.com/YOUR-USERNAME/tmux.git
+    cd tmux
+    ```
+  </Step>
+
+  <Step title="Create a branch">
+    ```bash
+    git checkout -b feature/your-feature-name
+    # Or for bug fixes:
+    git checkout -b fix/bug-description
+    ```
+  </Step>
+
+  <Step title="Make your changes">
+    Edit the relevant files, test your changes, and commit them with clear messages.
+  </Step>
+
+  <Step title="Push and create a pull request">
+    ```bash
+    git push origin feature/your-feature-name
+    ```
+    Then create a pull request on GitHub.
+  </Step>
+</Steps>
+
+## Reporting bugs
+
+Before reporting a bug, please:
+
+1. **Search existing issues** to see if it's already been reported
+2. **Test with the latest version** to ensure the bug still exists
+3. **Create a minimal reproduction** to isolate the issue
+
+### How to submit a bug report
+
+<Card title="Create a bug report" icon="bug" href="https://github.com/dracula/tmux/issues/new?template=bug-report.md">
+  Use the bug report template on GitHub
+</Card>
+
+Include the following information:
+
+<AccordionGroup>
+  <Accordion title="System information">
+    - **Operating system:** macOS, Linux (distribution), FreeBSD, etc.
+    - **OS version:** e.g., macOS 14.0, Ubuntu 22.04
+    - **tmux version:** Run `tmux -V` to check
+    - **Terminal emulator:** iTerm2, Alacritty, GNOME Terminal, etc.
+  </Accordion>
+
+  <Accordion title="Bug description">
+    - **What happened:** Clear description of the issue
+    - **What you expected:** What should have happened instead
+    - **Steps to reproduce:** Numbered list of steps to trigger the bug
+    - **Frequency:** Does it happen always, sometimes, or rarely?
+  </Accordion>
+
+  <Accordion title="Configuration">
+    ```bash
+    # Include relevant parts of your .tmux.conf
+    set -g @plugin 'dracula/tmux'
+    set -g @dracula-plugins "battery cpu-usage git"
+    # ... other relevant settings
+    ```
+  </Accordion>
+
+  <Accordion title="Screenshots">
+    If the issue is visual, include screenshots showing:
+    - The problem
+    - Expected vs actual appearance
+    - Terminal emulator settings (if relevant)
+  </Accordion>
+</AccordionGroup>
+
+<Tip>
+The more detailed your bug report, the easier it is to diagnose and fix the issue.
+</Tip>
+
+## Suggesting features
+
+We welcome feature suggestions! Before submitting:
+
+1. **Check existing feature requests** to avoid duplicates
+2. **Consider the scope** - does it fit Dracula tmux's goals?
+3. **Think about implementation** - how would it work?
+
+### How to submit a feature request
+
+<Card title="Request a feature" icon="lightbulb" href="https://github.com/dracula/tmux/issues/new?template=feature_request.md">
+  Use the feature request template on GitHub
+</Card>
+
+Include:
+
+- **Clear description** of the feature you'd like
+- **Use case** explaining why this would be valuable
+- **Potential risks** or concerns to consider
+- **Alternative approaches** you've considered
+- **Examples** from other tools (if applicable)
+
+## Contributing code
+
+### Code style and guidelines
+
+<AccordionGroup>
+  <Accordion title="Shell script conventions">
+    - Use bash for scripts
+    - Include shebang: `#!/usr/bin/env bash`
+    - Use meaningful variable names
+    - Add comments for complex logic
+    - Follow existing code style in the project
+    - Use consistent indentation (2 spaces)
+  </Accordion>
+
+  <Accordion title="Widget structure">
+    Widgets should be placed in the `scripts/` directory:
+
+    ```bash
+    scripts/
+    ├── battery.sh          # Widget script
+    ├── cpu_usage.sh        # Another widget
+    └── your-widget.sh      # Your new widget
+    ```
+
+    Basic widget template:
+    ```bash
+    #!/usr/bin/env bash
+    
+    # Get options
+    CURRENT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+    source $CURRENT_DIR/utils.sh
+    
+    main()
+    {
+      # Your widget logic here
+      echo "Your output"
+    }
+    
+    main
+    ```
+  </Accordion>
+
+  <Accordion title="Testing your changes">
+    Before submitting:
+
+    1. **Test on your system:**
+       ```bash
+       # Reload tmux config
+       tmux source-file ~/.tmux.conf
+       ```
+
+    2. **Test with different configurations:**
+       - With and without powerline
+       - With different color schemes
+       - With minimal and maximal widget lists
+
+    3. **Test edge cases:**
+       - What if data is unavailable?
+       - What if commands fail?
+       - What if network is down?
+
+    4. **Check for errors:**
+       ```bash
+       # Look for errors in tmux
+       tmux show-messages
+       ```
+  </Accordion>
+
+  <Accordion title="Documentation">
+    If adding a new widget or feature:
+
+    1. **Update CONFIG.md:**
+       - Add section for your widget
+       - Document all configuration options
+       - Include usage examples
+
+    2. **Update README.md:**
+       - Add to features list if applicable
+       - Update compatibility notes
+
+    3. **Include code comments:**
+       - Explain non-obvious logic
+       - Document function parameters
+       - Add usage examples
+  </Accordion>
+</AccordionGroup>
+
+### Pull request process
+
+When you're ready to submit your changes:
+
+<Steps>
+  <Step title="Ensure your code works">
+    - Test thoroughly on your system
+    - Check for shell script errors
+    - Verify no existing functionality is broken
+  </Step>
+
+  <Step title="Commit your changes">
+    Write clear, descriptive commit messages:
+    ```bash
+    # Good commit messages:
+    git commit -m "Add network-vpn widget with Tailscale support"
+    git commit -m "Fix battery detection on FreeBSD"
+    git commit -m "Update git widget to show repository name"
+    
+    # Avoid vague messages:
+    # "fix bug", "update", "changes"
+    ```
+  </Step>
+
+  <Step title="Push to your fork">
+    ```bash
+    git push origin feature/your-feature-name
+    ```
+  </Step>
+
+  <Step title="Create pull request">
+    Use the [pull request template](https://github.com/dracula/tmux/blob/master/.github/PULL_REQUEST_TEMPLATE/pull_request_template.md):
+
+    ```markdown
+    ## Issue
+    Closes #123
+    
+    ## Description of Changes
+    - Added new network-vpn widget
+    - Supports standard VPN detection and Tailscale exit nodes
+    - Works on Linux and macOS
+    
+    ## Testing
+    Tested on:
+    - Ubuntu 22.04 with tmux 3.3a
+    - macOS 14.0 with tmux 3.4
+    
+    To test:
+    1. Enable widget: `set -g @dracula-plugins "network-vpn"`
+    2. Connect to VPN or Tailscale
+    3. Verify VPN status appears in status bar
+    ```
+  </Step>
+</Steps>
+
+<Note>
+Pull requests should reference the issue they're solving using "Closes #issue-number".
+</Note>
+
+### What to expect
+
+After submitting a pull request:
+
+1. **Maintainers will review** your code
+2. **You may receive feedback** or requests for changes
+3. **Make requested changes** and push updates to your branch
+4. **Once approved**, a maintainer will merge your PR
+
+<Tip>
+Be patient and responsive to feedback. Maintainers are volunteers and may take time to review.
+</Tip>
+
+## Adding new widgets
+
+Creating a new widget is a great way to contribute!
+
+### Widget development guide
+
+<Steps>
+  <Step title="Plan your widget">
+    - **Purpose:** What information will it display?
+    - **Data source:** Where does the data come from?
+    - **Dependencies:** What commands or tools are required?
+    - **Platforms:** Which OS will it support?
+  </Step>
+
+  <Step title="Create the script">
+    Create `scripts/your-widget.sh`:
+
+    ```bash
+    #!/usr/bin/env bash
+    
+    CURRENT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+    source $CURRENT_DIR/utils.sh
+    
+    main()
+    {
+      # Get custom options
+      label=$(get_tmux_option "@dracula-your-widget-label" "Default")
+      
+      # Get your data
+      data=$(your_command_here)
+      
+      # Handle errors
+      if [ -z "$data" ]; then
+        echo "N/A"
+        return
+      fi
+      
+      # Format and output
+      echo "$label $data"
+    }
+    
+    main
+    ```
+  </Step>
+
+  <Step title="Register the widget">
+    Update `scripts/dracula.sh` to include your widget in the plugin list.
+  </Step>
+
+  <Step title="Document it">
+    Add a section to `docs/CONFIG.md` with the widget description, available options, and example configuration.
+  </Step>
+
+  <Step title="Test thoroughly">
+    - Test on multiple platforms if possible
+    - Test with missing dependencies
+    - Test with various configurations
+    - Test error handling
+  </Step>
+</Steps>
+
+### Widget best practices
+
+<AccordionGroup>
+  <Accordion title="Performance">
+    - Cache data when possible
+    - Avoid expensive operations in tight loops
+    - Respect the global refresh rate
+    - Consider adding widget-specific refresh options
+  </Accordion>
+
+  <Accordion title="Error handling">
+    - Check if required commands exist: `command -v cmd`
+    - Handle missing data gracefully
+    - Return meaningful defaults
+    - Don't spam error messages
+  </Accordion>
+
+  <Accordion title="Configurability">
+    - Allow users to customize labels
+    - Support Nerd Font icons
+    - Provide text-only fallbacks
+    - Use sensible defaults
+  </Accordion>
+
+  <Accordion title="Platform compatibility">
+    - Test on Linux and macOS if possible
+    - Document platform-specific limitations
+    - Use portable commands when available
+    - Gracefully handle unsupported platforms
+  </Accordion>
+</AccordionGroup>
+
+## Documentation contributions
+
+Improving documentation is valuable! You can:
+
+- Fix typos and grammar
+- Clarify confusing sections
+- Add missing examples
+- Update outdated information
+- Improve formatting
+- Add troubleshooting tips
+
+<Tip>
+Documentation changes follow the same pull request process as code changes.
+</Tip>
+
+## Community guidelines
+
+When participating in the Dracula tmux community:
+
+<CardGroup cols={2}>
+  <Card title="Be respectful" icon="heart">
+    Treat everyone with respect and kindness. We're all here to help.
+  </Card>
+
+  <Card title="Be constructive" icon="comments">
+    Provide helpful feedback. Criticism should be constructive and actionable.
+  </Card>
+
+  <Card title="Be patient" icon="clock">
+    Maintainers are volunteers. Responses may take time.
+  </Card>
+
+  <Card title="Be helpful" icon="hands-helping">
+    Help other users when you can. Share your knowledge and experience.
+  </Card>
+</CardGroup>
+
+## Maintainers
+
+Dracula tmux is maintained by:
+
+- [Ethan Edwards](https://github.com/ethancedwards8)
+- [Hugo Meinhof](https://github.com/theoreticallyhugo)
+- [Dane Williams](https://github.com/danerwilliams)
+
+And supported by many [awesome contributors](https://github.com/dracula/tmux/graphs/contributors).
+
+## Additional resources
+
+<CardGroup cols={2}>
+  <Card title="GitHub Repository" icon="github" href="https://github.com/dracula/tmux">
+    Source code and issue tracker
+  </Card>
+
+  <Card title="GitHub Discussions" icon="comments" href="https://github.com/dracula/dracula-theme/discussions">
+    Ask questions and discuss ideas
+  </Card>
+
+  <Card title="Discord Community" icon="discord" href="https://draculatheme.com/discord-invite">
+    Chat with the community
+  </Card>
+
+  <Card title="Twitter" icon="twitter" href="https://twitter.com/draculatheme">
+    Follow for updates
+  </Card>
+</CardGroup>
+
+## License
+
+By contributing to Dracula tmux, you agree that your contributions will be licensed under the [MIT License](https://github.com/dracula/tmux/blob/master/LICENSE).
+
+<Note>
+All contributions are reviewed by maintainers before being merged. This ensures code quality and maintains the project's standards.
+</Note>
+
+---
+
+Thank you for contributing to Dracula tmux! Every contribution, no matter how small, helps make the project better for everyone.

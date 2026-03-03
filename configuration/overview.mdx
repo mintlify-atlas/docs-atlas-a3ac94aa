@@ -1,0 +1,125 @@
+---
+title: Configuration overview
+description: Learn how to configure Dracula tmux with plugins, colors, and status bar options
+---
+
+## Getting started
+
+The Dracula tmux theme can be configured using options in your `.tmux.conf` file. Configuration works regardless of whether you use `$HOME/.tmux.conf` or `$XDG_CONFIG_HOME/tmux/tmux.conf`.
+
+## Enabling plugins
+
+To enable plugins, set up the `@dracula-plugins` option in your `.tmux.conf` file. Separate each plugin name with a space. The order you define plugins determines their display order on the status bar from left to right.
+
+```bash
+set -g @dracula-plugins "cpu-usage gpu-usage ram-usage"
+```
+
+<Note>
+Plugin names used in `@dracula-plugins` match the names in the documentation table of contents and plugin headlines.
+</Note>
+
+## Plugin colors
+
+You can customize background and foreground colors for each plugin:
+
+```bash
+# Available colors: white, gray, dark_gray, light_purple, dark_purple, cyan, green, orange, red, pink, yellow
+set -g @dracula-cpu-usage-colors "pink dark_gray"
+```
+
+<Tip>
+For more fine-grained color customization, see the [Color theming documentation](/theming/overview).
+</Tip>
+
+## Refresh rate
+
+Adjust how frequently the status bar updates (in seconds):
+
+<ParamField path="@dracula-refresh-rate" type="number" default="5">
+  The refresh rate for the status bar in seconds. Affects plugins like cpu-usage, gpu-usage, mpc, spotify-tui, and others.
+</ParamField>
+
+```bash
+set -g @dracula-refresh-rate 5
+```
+
+## Window flags
+
+Enable or disable tmux window flags in the status bar:
+
+<ParamField path="@dracula-show-flags" type="boolean" default="false">
+  Show window flags in the status bar (*, -, #, etc.).
+</ParamField>
+
+```bash
+set -g @dracula-show-flags true
+```
+
+## Empty plugins
+
+Control whether plugins with no data should still display:
+
+<ParamField path="@dracula-show-empty-plugins" type="boolean" default="true">
+  Hide plugins when they have no data to display.
+</ParamField>
+
+```bash
+set -g @dracula-show-empty-plugins false
+```
+
+## Padding configuration
+
+Customize the padding around plugins with any character or whitespace:
+
+<CodeGroup>
+
+```bash Custom padding
+set -g @dracula-left-pad ' ° '
+set -g @dracula-right-pad ' ° '
+```
+
+```bash No padding
+set -g @dracula-left-pad false
+set -g @dracula-right-pad false
+```
+
+</CodeGroup>
+
+<ParamField path="@dracula-left-pad" type="string" default="' '">
+  Padding character(s) on the left side of plugins. Set to `false` to remove padding.
+</ParamField>
+
+<ParamField path="@dracula-right-pad" type="string" default="' '">
+  Padding character(s) on the right side of plugins. Set to `false` to remove padding.
+</ParamField>
+
+<Warning>
+When setting padding to false, use the literal value `false`, not an empty string.
+</Warning>
+
+## Border contrast
+
+Enable high contrast for pane borders:
+
+<ParamField path="@dracula-border-contrast" type="boolean" default="false">
+  Enable high contrast pane borders for better visibility.
+</ParamField>
+
+```bash
+set -g @dracula-border-contrast true
+```
+
+## Next steps
+
+<CardGroup cols={3}>
+  <Card title="Status bar options" icon="chart-bar" href="/configuration/status-bar">
+    Configure window flags, refresh rate, and padding
+  </Card>
+  <Card title="Powerline" icon="bolt" href="/configuration/powerline">
+    Enable and customize powerline symbols
+  </Card>
+  <Card title="Left icon" icon="icons" href="/configuration/left-icon">
+    Customize the left icon with hostname or session name
+  </Card>
+</CardGroup>

@@ -1,80 +1,341 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+title: Quick start
+description: Get up and running with Dracula for tmux in 5 minutes
 ---
 
-## Get started in three steps
+# Quick start
 
-Get your documentation site running locally and make your first customization.
+This guide will help you go from a fresh Dracula installation to a fully customized status bar in just a few minutes.
 
-### Step 1: Set up your local environment
+## Minimal configuration
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
+The simplest working configuration requires just two lines in your `~/.tmux.conf`:
 
-### Step 2: Deploy your changes
+```bash
+set -g @plugin 'dracula/tmux'
+run -b '~/.tmux/plugins/tpm/tpm'
+```
 
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+This gives you the Dracula theme with default settings. However, you'll want to enable some plugins to make the status bar useful.
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+## Basic setup with plugins
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+<Steps>
+  <Step title="Enable your first plugins">
+    Add plugins to your `~/.tmux.conf` between the plugin declaration and tpm initialization:
 
-### Step 3: Go live
+    ```bash
+    # Dracula theme
+    set -g @plugin 'dracula/tmux'
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
+    # Enable plugins (add this line)
+    set -g @dracula-plugins "cpu-usage ram-usage"
+
+    # Initialize tpm
+    run -b '~/.tmux/plugins/tpm/tpm'
+    ```
+
+    This displays CPU and RAM usage in your status bar.
+  </Step>
+
+  <Step title="Reload tmux configuration">
+    Apply the changes:
+
+    ```bash
+    tmux source ~/.tmux.conf
+    ```
+
+    Or press `prefix + :` then type `source ~/.tmux.conf`.
+  </Step>
+
+  <Step title="Verify plugins are working">
+    Look at your tmux status bar. You should see:
+    - CPU usage percentage on the right
+    - RAM usage (used/total GB) next to it
+
+    <Tip>
+    Plugins update every 5 seconds by default. You can change this with `set -g @dracula-refresh-rate 10`.
+    </Tip>
+  </Step>
+</Steps>
+
+## Recommended configuration
+
+Here's a well-balanced configuration that works great for developers:
+
+```bash
+# True color support
+set -g default-terminal "screen-256color"
+
+# Enable mouse
+set -g mouse on
+
+# Dracula theme
+set -g @plugin 'dracula/tmux'
+
+# Configure plugins
+set -g @dracula-plugins "git cpu-usage ram-usage network time"
+
+# Enable powerline symbols
+set -g @dracula-show-powerline true
+
+# Show left icon as session name
+set -g @dracula-show-left-icon session
+
+# Enable high contrast pane border
+set -g @dracula-border-contrast true
+
+# Display flags (*, -, etc.)
+set -g @dracula-show-flags true
+
+# Initialize tpm (keep this at the bottom)
+run -b '~/.tmux/plugins/tpm/tpm'
+```
+
+This configuration gives you:
+- Git branch and status
+- CPU and RAM monitoring
+- Network connection status
+- Date and time
+- Clean powerline separators
+
+## Popular plugin combinations
+
+Choose a combination that fits your workflow:
+
+<CodeGroup>
+
+```bash System monitoring
+set -g @dracula-plugins "cpu-usage ram-usage battery network time"
+```
+
+```bash Developer focused
+set -g @dracula-plugins "git kubernetes-context terraform network-vpn time"
+```
+
+```bash Remote work
+set -g @dracula-plugins "ssh-session network-vpn network-bandwidth weather time"
+```
+
+```bash Minimal
+set -g @dracula-plugins "network time"
+```
+
+```bash Everything
+set -g @dracula-plugins "git cpu-usage gpu-usage ram-usage network weather battery time"
+```
+
+</CodeGroup>
+
+<Note>
+The order you list plugins is the order they appear on the status bar, from left to right.
+</Note>
+
+## Enabling powerline
+
+For beautiful powerline separators:
+
+<Steps>
+  <Step title="Install a Nerd Font">
+    Download and install a [Nerd Font](https://www.nerdfonts.com/). Popular choices:
+    - JetBrains Mono Nerd Font
+    - Fira Code Nerd Font
+    - Hack Nerd Font
+
+    Configure your terminal to use the font you installed.
+  </Step>
+
+  <Step title="Enable powerline in tmux config">
+    ```bash
+    set -g @dracula-show-powerline true
+    ```
+  </Step>
+
+  <Step title="Optional: Enable edge icons">
+    For icons at the edges of the status bar:
+
+    ```bash
+    set -g @dracula-show-edge-icons true
+    ```
+  </Step>
+
+  <Step title="Reload configuration">
+    ```bash
+    tmux source ~/.tmux.conf
+    ```
+
+    You should now see beautiful powerline separators like `` between your status bar plugins.
+  </Step>
+</Steps>
+
+## Customizing plugin appearance
+
+Each plugin can have custom colors:
+
+```bash
+# Available colors: white, gray, dark_gray, light_purple, 
+# dark_purple, cyan, green, orange, red, pink, yellow
+
+set -g @dracula-cpu-usage-colors "pink dark_gray"
+set -g @dracula-ram-usage-colors "cyan dark_gray"
+set -g @dracula-git-colors "green dark_gray"
+```
+
+The format is: `"[background] [foreground]"`
+
+<Tip>
+For more advanced color customization, see the [Color theming documentation](/theming/overview).
+</Tip>
+
+## Common plugin configurations
+
+Here are quick configurations for popular plugins:
+
+### Git plugin
+
+```bash
+set -g @dracula-plugins "git"
+set -g @dracula-git-show-current-symbol ✓
+set -g @dracula-git-show-diff-symbol !
+set -g @dracula-git-show-remote-status true
+```
+
+### Battery plugin
+
+```bash
+set -g @dracula-plugins "battery"
+set -g @dracula-show-battery-status true
+set -g @dracula-battery-label "🔋 "
+```
+
+Or use Nerd Font icons only:
+
+```bash
+set -g @dracula-battery-label false
+set -g @dracula-show-battery-status true
+```
+
+### Network plugin
+
+```bash
+set -g @dracula-plugins "network"
+set -g @dracula-network-wifi-label " "
+set -g @dracula-network-ethernet-label "󰈀 "
+```
+
+### Time plugin
+
+```bash
+set -g @dracula-plugins "time"
+set -g @dracula-military-time true
+set -g @dracula-day-month true
+set -g @dracula-show-timezone false
+```
+
+Or custom format:
+
+```bash
+set -g @dracula-time-format "%F %R"
+```
+
+### Weather plugin
+
+```bash
+set -g @dracula-plugins "weather"
+set -g @dracula-fixed-location "New York"
+set -g @dracula-show-fahrenheit false  # Use Celsius
+set -g @dracula-show-location false     # Hide location name
+```
+
+## Complete example configuration
+
+Here's a full `.tmux.conf` that brings it all together:
+
+```bash
+# ===== Basic tmux settings =====
+set -g default-terminal "screen-256color"
+set -g mouse on
+set -g base-index 1           # Start window numbering at 1
+set -g pane-base-index 1      # Start pane numbering at 1
+set -g renumber-windows on    # Renumber windows when one is closed
+
+# ===== Key bindings =====
+# Remap prefix from 'C-b' to 'C-a'
+unbind C-b
+set -g prefix C-a
+bind C-a send-prefix
+
+# Split panes using | and -
+bind | split-window -h
+bind - split-window -v
+unbind '"'
+unbind %
+
+# ===== Dracula theme =====
+set -g @plugin 'dracula/tmux'
+
+# Plugins to display
+set -g @dracula-plugins "git cpu-usage ram-usage network weather time"
+
+# Powerline settings
+set -g @dracula-show-powerline true
+set -g @dracula-show-flags true
+set -g @dracula-show-left-icon session
+set -g @dracula-border-contrast true
+
+# Plugin-specific settings
+set -g @dracula-cpu-usage-colors "pink dark_gray"
+set -g @dracula-ram-usage-colors "cyan dark_gray"
+set -g @dracula-git-show-remote-status true
+set -g @dracula-show-fahrenheit false
+set -g @dracula-military-time true
+
+# Refresh rate (in seconds)
+set -g @dracula-refresh-rate 5
+
+# ===== Initialize tpm (keep this at the very bottom) =====
+run -b '~/.tmux/plugins/tpm/tpm'
+```
 
 ## Next steps
 
-Now that you have your docs running, explore these key features:
+Now that you have a working configuration:
 
 <CardGroup cols={2}>
-
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
-
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
-
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
-
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
+  <Card title="Configuration" icon="gear" href="/configuration/overview">
+    Explore all available plugins and options
+  </Card>
+  <Card title="Color theming" icon="palette" href="/theming/overview">
+    Learn advanced color customization
+  </Card>
 </CardGroup>
 
-<Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
-</Note>
+## Tips and tricks
+
+<Tip>
+**Left icon customization**: Display hostname instead of session name:
+```bash
+set -g @dracula-show-left-icon "#h | #S"
+```
+This shows: `hostname | session_name`
+</Tip>
+
+<Tip>
+**Hide empty plugins**: If a plugin has no data, hide it completely:
+```bash
+set -g @dracula-show-empty-plugins false
+```
+</Tip>
+
+<Tip>
+**Compact mode**: Automatically switch to minimal plugins when terminal is narrow:
+```bash
+set -g @dracula-plugins "compact-alt cpu-usage ram-usage network time"
+set -g @dracula-narrow-plugins "compact-alt battery time"
+set -g @dracula-compact-min-width 140
+```
+</Tip>
+
+<Warning>
+Configuration options must be set **after** the plugin declaration (`set -g @plugin 'dracula/tmux'`) and **before** tpm initialization (`run -b '~/.tmux/plugins/tpm/tpm'`).
+</Warning>

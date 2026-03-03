@@ -1,0 +1,150 @@
+---
+title: Custom color configuration
+description: Override color variables and customize colors for individual widgets
+---
+
+You can customize the Dracula tmux theme by overriding color variables or setting colors for individual widgets.
+
+## Overriding color variables
+
+All Dracula colors can be overridden and new variables can be added using the `@dracula-colors` option.
+
+### Basic usage
+
+Add the following to your tmux configuration:
+
+<CodeGroup>
+```bash Better readability
+set -g @dracula-colors "
+# Custom Color Palette
+white='#f8f8f2'
+gray='#44475a'
+dark_gray='#282a36'
+light_purple='#bd93f9'
+dark_purple='#6272a4'
+cyan='#8be9fd'
+green='#50fa7b'
+orange='#ffb86c'
+red='#ff5555'
+pink='#ff79c6'
+yellow='#f1fa8c'
+"
+```
+
+```bash Saving space
+set -g @dracula-colors " white='#f8f8f2' gray='#44475a' dark_gray='#282a36' light_purple='#bd93f9' dark_purple='#6272a4' cyan='#8be9fd' green='#50fa7b' orange='#ffb86c' red='#ff5555' pink='#ff79c6' yellow='#f1fa8c' "
+```
+</CodeGroup>
+
+<Tip>
+You can format variables on multiple lines for readability or on a single line to save space in your configuration.
+</Tip>
+
+### Available color variables
+
+The default Dracula color variables are:
+
+| Variable | Default Value | Description |
+|----------|---------------|-------------|
+| `white` | `#f8f8f2` | Primary foreground color |
+| `gray` | `#44475a` | Secondary background |
+| `dark_gray` | `#282a36` | Primary background |
+| `light_purple` | `#bd93f9` | Light purple accent |
+| `dark_purple` | `#6272a4` | Dark purple accent |
+| `cyan` | `#8be9fd` | Cyan accent |
+| `green` | `#50fa7b` | Green accent |
+| `orange` | `#ffb86c` | Orange accent |
+| `red` | `#ff5555` | Red accent |
+| `pink` | `#ff79c6` | Pink accent |
+| `yellow` | `#f1fa8c` | Yellow accent |
+
+<Note>
+You can add new color variables beyond these defaults and use them in your widget color configurations.
+</Note>
+
+## Per-widget color customization
+
+Each widget supports custom colors through dedicated options. Widget colors are specified as two values: foreground and background.
+
+### Format
+
+```bash
+set -g @dracula-WIDGET-colors "foreground background"
+```
+
+### Available widget color options
+
+All widget color options with their default values:
+
+```bash
+set -g @dracula-attached-clients-colors "cyan dark_gray"
+set -g @dracula-battery-colors "pink dark_gray"
+set -g @dracula-continuum-colors "cyan dark_gray"
+set -g @dracula-cpu-usage-colors "orange dark_gray"
+set -g @dracula-custom-plugin-colors "cyan dark_gray"
+set -g @dracula-cwd-colors "dark_gray white"
+set -g @dracula-fossil-colors "green dark_gray"
+set -g @dracula-git-colors "green dark_gray"
+set -g @dracula-gpu-power-draw-colors "green dark_gray"
+set -g @dracula-gpu-ram-usage-colors "cyan dark_gray"
+set -g @dracula-gpu-usage-colors "pink dark_gray"
+set -g @dracula-hg-colors "green dark_gray"
+set -g @dracula-kubernetes-context-colors "cyan dark_gray"
+set -g @dracula-libre-colors "white dark_gray"
+set -g @dracula-mpc-colors "green dark_gray"
+set -g @dracula-network-bandwidth-colors "cyan dark_gray"
+set -g @dracula-network-colors "cyan dark_gray"
+set -g @dracula-network-ping-colors "cyan dark_gray"
+set -g @dracula-network-vpn-colors "cyan dark_gray"
+set -g @dracula-playerctl-colors "green dark_gray"
+set -g @dracula-ram-usage-colors "cyan dark_gray"
+set -g @dracula-spotify-tui-colors "green dark_gray"
+set -g @dracula-ssh-session-colors "green dark_gray"
+set -g @dracula-synchronize-panes-colors "cyan dark_gray"
+set -g @dracula-terraform-colors "light_purple dark_gray"
+set -g @dracula-time-colors "dark_purple white"
+set -g @dracula-tmux-ram-usage-colors "cyan dark_gray"
+set -g @dracula-weather-colors "orange dark_gray"
+```
+
+### Example configuration
+
+Customize specific widgets to match your preferences:
+
+```bash
+# Make the git widget stand out with pink
+set -g @dracula-git-colors "pink dark_gray"
+
+# Use blue for network widgets
+set -g @dracula-network-colors "light_purple dark_gray"
+set -g @dracula-network-bandwidth-colors "light_purple dark_gray"
+
+# Customize time display
+set -g @dracula-time-colors "cyan dark_gray"
+```
+
+<Tip>
+Widget color options use the color variable names (like `cyan`, `pink`, `dark_gray`) not hex values. Define your colors in `@dracula-colors` first, then reference them in widget color options.
+</Tip>
+
+## Combining approaches
+
+You can combine both color variable overrides and per-widget customization:
+
+```bash
+# Override color variables
+set -g @dracula-colors "
+white='#f8f8f2'
+cyan='#00d4ff'
+green='#00ff87'
+pink='#ff00ff'
+dark_gray='#1a1a1a'
+"
+
+# Customize specific widgets
+set -g @dracula-git-colors "green dark_gray"
+set -g @dracula-time-colors "pink dark_gray"
+set -g @dracula-network-colors "cyan dark_gray"
+```
+
+This gives you complete control over your status bar appearance.

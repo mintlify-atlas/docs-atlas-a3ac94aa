@@ -1,0 +1,681 @@
+---
+title: Troubleshooting
+description: Common issues and solutions for Dracula tmux
+---
+
+This page covers common issues you might encounter when using Dracula tmux and how to resolve them.
+
+## Installation issues
+
+<Accordion title="Plugin not loading after installation">
+  **Symptoms:** The Dracula theme doesn't appear after installing via TPM or manual installation.
+
+  **Solutions:**
+
+  1. **Verify plugin installation:**
+     ```bash
+     # Check if the plugin directory exists
+     ls ~/.tmux/plugins/tmux
+     ```
+
+  2. **Reload tmux configuration:**
+     ```bash
+     # Inside tmux, press prefix + I (capital i) to install plugins
+     # Or reload manually:
+     tmux source-file ~/.tmux.conf
+     ```
+
+  3. **Check plugin configuration in .tmux.conf:**
+     ```bash
+     # Make sure you have these lines:
+     set -g @plugin 'dracula/tmux'
+     
+     # Initialize TMUX plugin manager (keep at bottom)
+     run '~/.tmux/plugins/tpm/tpm'
+     ```
+
+  4. **Verify plugin order:**
+     The dracula plugin line should come **before** the `run '~/.tmux/plugins/tpm/tpm'` line.
+
+  <Tip>
+  Try restarting tmux completely: `tmux kill-server` then start a new session.
+  </Tip>
+</Accordion>
+
+<Accordion title="TPM not found or not working">
+  **Symptoms:** Error messages about TPM not being found when trying to install plugins.
+
+  **Solutions:**
+
+  1. **Install TPM:**
+     ```bash
+     git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
+     ```
+
+  2. **Verify TPM path in config:**
+     ```bash
+     # Should be at the very end of ~/.tmux.conf
+     run '~/.tmux/plugins/tpm/tpm'
+     ```
+
+  3. **Install plugins:**
+     - Reload tmux config: `tmux source ~/.tmux.conf`
+     - Press `prefix + I` (capital I) to install plugins
+</Accordion>
+
+<Accordion title="Config file not found (XDG_CONFIG_HOME)">
+  **Symptoms:** Configuration changes not taking effect.
+
+  **Solution:**
+
+  If using `$XDG_CONFIG_HOME/tmux/tmux.conf` instead of `~/.tmux.conf`:
+
+  1. **Verify the config location:**
+     ```bash
+     echo $XDG_CONFIG_HOME
+     # Should show something like: /home/username/.config
+     ```
+
+  2. **Ensure config exists:**
+     ```bash
+     ls $XDG_CONFIG_HOME/tmux/tmux.conf
+     ```
+
+  3. **Reload with correct path:**
+     ```bash
+     tmux source-file $XDG_CONFIG_HOME/tmux/tmux.conf
+     ```
+
+  <Note>
+  Dracula works with both `~/.tmux.conf` and `$XDG_CONFIG_HOME/tmux/tmux.conf`.
+  </Note>
+</Accordion>
+
+## Color and display issues
+
+<Accordion title="Colors not displaying correctly">
+  **Symptoms:** Status bar shows wrong colors, no colors, or looks broken.
+
+  **Solutions:**
+
+  1. **Enable true color support:**
+     ```bash
+     # Add to ~/.tmux.conf
+     set -g default-terminal "screen-256color"
+     set -ga terminal-overrides ",*256col*:Tc"
+     ```
+
+  2. **Check terminal emulator support:**
+     - Ensure your terminal supports 256 colors or true color
+     - Test with: `echo $TERM`
+     - Should show something like `screen-256color` or `xterm-256color`
+
+  3. **Restart tmux completely:**
+     ```bash
+     tmux kill-server
+     # Then start a new session
+     tmux
+     ```
+
+  <Warning>
+  You may need to detach all sessions and restart tmux for color changes to take effect.
+  </Warning>
+</Accordion>
+
+<Accordion title="Powerline symbols not showing">
+  **Symptoms:** Status bar shows boxes, question marks, or broken characters instead of powerline arrows.
+
+  **Solutions:**
+
+  1. **Install a Nerd Font or Powerline-patched font:**
+     - Download from [Nerd Fonts](https://www.nerdfonts.com/)
+     - Configure your terminal emulator to use the font
+
+  2. **Enable powerline in config:**
+     ```bash
+     set -g @dracula-show-powerline true
+     ```
+
+  3. **Try different powerline symbols:**
+     ```bash
+     set -g @dracula-show-left-sep 
+     set -g @dracula-show-right-sep 
+     ```
+
+  4. **Disable powerline if fonts unavailable:**
+     ```bash
+     set -g @dracula-show-powerline false
+     ```
+</Accordion>
+
+<Accordion title="Nerd Font icons not displaying">
+  **Symptoms:** Icons appear as boxes, question marks, or missing characters.
+
+  **Solutions:**
+
+  1. **Install a Nerd Font:**
+     - Download from [nerdfonts.com](https://www.nerdfonts.com/)
+     - Popular choices: JetBrainsMono Nerd Font, FiraCode Nerd Font, Hack Nerd Font
+
+  2. **Configure terminal to use Nerd Font:**
+     - Update terminal emulator font settings
+     - Restart terminal emulator
+
+  3. **Fallback to text labels:**
+     ```bash
+     # Use text instead of icons
+     set -g @dracula-battery-label "Bat"
+     set -g @dracula-network-wifi-label "WiFi"
+     set -g @dracula-cpu-usage-label "CPU"
+     ```
+</Accordion>
+
+<Accordion title="Status bar too long or cut off">
+  **Symptoms:** Widgets are cut off, overlapping, or status bar is too crowded.
+
+  **Solutions:**
+
+  1. **Reduce number of plugins:**
+     ```bash
+     # Remove some widgets from the list
+     set -g @dracula-plugins "battery cpu-usage ram-usage"
+     ```
+
+  2. **Use compact-alt for narrow terminals:**
+     ```bash
+     set -g @dracula-plugins "compact-alt battery network time"
+     set -g @dracula-narrow-plugins "compact-alt time"
+     set -g @dracula-compact-min-width 140
+     set -g @dracula-config-path "$HOME/.tmux.conf"
+     ```
+
+  3. **Shorten widget labels:**
+     ```bash
+     set -g @dracula-battery-label false
+     set -g @dracula-cpu-usage-label ""
+     ```
+
+  4. **Adjust padding:**
+     ```bash
+     set -g @dracula-left-pad false
+     set -g @dracula-right-pad false
+     ```
+</Accordion>
+
+<Accordion title="Empty plugins showing blank spaces">
+  **Symptoms:** Widgets with no data still take up space on the status bar.
+
+  **Solution:**
+
+  Hide empty plugins:
+  ```bash
+  set -g @dracula-show-empty-plugins false
+  ```
+
+  This is especially useful for widgets like `battery` (on desktops) or `weather` (when location unavailable).
+</Accordion>
+
+## Widget-specific issues
+
+<Accordion title="Battery widget not working">
+  **Symptoms:** Battery widget shows nothing, shows "No Battery", or displays incorrect information.
+
+  **Solutions:**
+
+  1. **On desktop PCs (no battery):**
+     ```bash
+     # Hide the widget when no battery
+     set -g @dracula-no-battery-label false
+     # Or use with show-empty-plugins
+     set -g @dracula-show-empty-plugins false
+     ```
+
+  2. **Battery not detected:**
+     - Check if battery info is available: `cat /sys/class/power_supply/BAT0/capacity`
+     - On macOS: `pmset -g batt`
+
+  3. **Multiple batteries:**
+     ```bash
+     set -g @dracula-battery-label "1:\n2:"
+     set -g @dracula-battery-separator "; "
+     ```
+
+  <Note>
+  Compatibility varies by platform. Fully tested on macOS and Linux.
+  </Note>
+</Accordion>
+
+<Accordion title="Git widget not showing repository info">
+  **Symptoms:** Git widget is empty or shows nothing when in a Git repository.
+
+  **Solutions:**
+
+  1. **Verify you're in a Git repository:**
+     ```bash
+     git status
+     ```
+
+  2. **Check if Git is in PATH:**
+     ```bash
+     which git
+     ```
+
+  3. **Enable status if disabled:**
+     ```bash
+     # Make sure this is NOT set to true
+     # set -g @dracula-git-disable-status true
+     ```
+
+  4. **Show repo when no changes:**
+     ```bash
+     set -g @dracula-git-show-repo-name true
+     ```
+</Accordion>
+
+<Accordion title="Network widget showing ethernet instead of WiFi">
+  **Symptoms:** WiFi connections are detected as ethernet connections.
+
+  **Solution:**
+
+  This is a known issue when `iw` command is only in root's PATH:
+
+  1. **Check iw availability:**
+     ```bash
+     which iw
+     # If this returns nothing, but 'sudo which iw' works, that's the issue
+     ```
+
+  2. **Fix PATH (varies by system):**
+     - Add `/usr/sbin` or `/sbin` to your PATH
+     - Or create symlink in user-accessible location
+
+  3. **Workaround - use custom labels:**
+     ```bash
+     set -g @dracula-network-ethernet-label "Connected"
+     ```
+</Accordion>
+
+<Accordion title="Weather widget shows 'Weather Unavailable'">
+  **Symptoms:** Weather widget displays error message or nothing.
+
+  **Solutions:**
+
+  1. **Check internet connectivity:**
+     ```bash
+     curl -I https://wttr.in
+     ```
+
+  2. **Set location manually:**
+     ```bash
+     set -g @dracula-fixed-location "New York"
+     ```
+
+  3. **Hide errors:**
+     ```bash
+     set -g @dracula-weather-hide-errors true
+     set -g @dracula-show-empty-plugins false
+     ```
+
+  <Note>
+  Weather data is retrieved from wttr.in. Service availability may vary.
+  </Note>
+</Accordion>
+
+<Accordion title="GPU widgets not working">
+  **Symptoms:** GPU widgets show nothing or incorrect information.
+
+  **Solutions:**
+
+  1. **Check hardware support:**
+     - Full support: NVIDIA GPUs on Linux with official drivers
+     - Partial: Apple M-chips on macOS, AMD/Intel on Linux
+
+  2. **Verify nvidia-smi (for NVIDIA):**
+     ```bash
+     nvidia-smi
+     ```
+
+  3. **Force GPU detection:**
+     ```bash
+     set -g @dracula-force-gpu "NVIDIA"
+     ```
+
+  4. **Check permissions (macOS):**
+     - macOS GPU stats may require sudo privileges
+
+  <Warning>
+  AMD and Intel GPU support is partial. Some metrics may not be available.
+  </Warning>
+</Accordion>
+
+<Accordion title="Kubernetes widget not showing context">
+  **Symptoms:** Kubernetes widget is empty.
+
+  **Solutions:**
+
+  1. **Check kubectl configuration:**
+     ```bash
+     kubectl config current-context
+     ```
+
+  2. **Verify kubectl in PATH:**
+     ```bash
+     which kubectl
+     ```
+
+  3. **Check kubeconfig:**
+     ```bash
+     echo $KUBECONFIG
+     cat ~/.kube/config
+     ```
+</Accordion>
+
+<Accordion title="Music widgets (spotify-tui, mpc, playerctl) not working">
+  **Symptoms:** Music widgets show nothing or outdated information.
+
+  **Solutions:**
+
+  1. **Verify required tool is installed:**
+     ```bash
+     # For spotify-tui
+     which spt
+     
+     # For mpc
+     which mpc
+     
+     # For playerctl
+     which playerctl
+     
+     # For mac-player (macOS only)
+     # No command needed - uses native APIs
+     ```
+
+  2. **Adjust refresh rate:**
+     ```bash
+     set -g @dracula-refresh-rate 1
+     ```
+
+  3. **Check if music is playing:**
+     - Start playback in your music player
+     - Widgets may hide when nothing is playing
+</Accordion>
+
+<Accordion title="SSH widget not showing when connected">
+  **Symptoms:** SSH widget is empty even when connected via SSH.
+
+  **Solutions:**
+
+  1. **Disable 'only when connected' mode:**
+     ```bash
+     # Make sure this is NOT set to true, or set to false
+     set -g @dracula-show-ssh-only-when-connected false
+     ```
+
+  2. **Check SSH environment variables:**
+     ```bash
+     echo $SSH_CONNECTION
+     echo $SSH_CLIENT
+     ```
+
+  3. **Show port number:**
+     ```bash
+     set -g @dracula-show-ssh-session-port true
+     ```
+</Accordion>
+
+<Accordion title="compact-alt widget not switching">
+  **Symptoms:** compact-alt widget doesn't switch between wide and narrow mode.
+
+  **Solutions:**
+
+  1. **Verify config path is set:**
+     ```bash
+     set -g @dracula-config-path "$HOME/.tmux.conf"
+     # Or if using XDG:
+     set -g @dracula-config-path "$XDG_CONFIG_HOME/tmux/tmux.conf"
+     ```
+
+  2. **Check threshold setting:**
+     ```bash
+     set -g @dracula-compact-min-width 140
+     ```
+
+  3. **Include compact-alt in narrow plugins:**
+     ```bash
+     set -g @dracula-narrow-plugins "compact-alt time"
+     ```
+
+  4. **Enable verbose mode to debug:**
+     ```bash
+     set -g @dracula-compact-alt-verbose true
+     ```
+
+  <Warning>
+  Never manually set `@dracula-narrow-mode` - it's managed by the widget.
+  </Warning>
+</Accordion>
+
+## Performance issues
+
+<Accordion title="Status bar updates too slowly">
+  **Symptoms:** Widget information appears stale or updates infrequently.
+
+  **Solution:**
+
+  Increase refresh rate:
+  ```bash
+  # Default is 5 seconds
+  set -g @dracula-refresh-rate 1
+  ```
+
+  <Note>
+  Lower values = faster updates but higher CPU usage. Affected widgets: cpu-usage, gpu-info, mpc, spotify-tui, spr, terraform.
+  </Note>
+</Accordion>
+
+<Accordion title="High CPU usage from tmux">
+  **Symptoms:** tmux process using excessive CPU.
+
+  **Solutions:**
+
+  1. **Reduce refresh rate:**
+     ```bash
+     set -g @dracula-refresh-rate 10
+     ```
+
+  2. **Disable expensive widgets:**
+     - Remove GPU widgets if not needed
+     - Remove network-bandwidth if not needed
+     - Reduce number of active widgets
+
+  3. **Adjust widget-specific intervals:**
+     ```bash
+     # For network-bandwidth
+     set -g @dracula-network-bandwidth-interval 5
+     
+     # For network-ping
+     set -g @dracula-ping-rate 10
+     
+     # For synchronize-panes
+     set -g @dracula-synchronize-panes-refresh-rate 2
+     ```
+</Accordion>
+
+## Platform-specific issues
+
+<Accordion title="macOS compatibility issues">
+  **Known issues on macOS:**
+
+  1. **GPU widgets require sudo:**
+     - GPU stats may need elevated privileges
+     - Consider using alternative monitoring tools
+
+  2. **Battery detection:**
+     - Usually works well with built-in batteries
+     - Uses `pmset` command
+
+  3. **Network detection:**
+     - WiFi detection uses `airport` utility
+     - Should work on most macOS versions
+
+  <Note>
+  Dracula tmux is fully compatible with macOS. Tested on tmux 3.1b and later.
+  </Note>
+</Accordion>
+
+<Accordion title="Linux compatibility issues">
+  **Known issues on Linux:**
+
+  1. **Battery path variations:**
+     - Battery path might be `/sys/class/power_supply/BAT1` instead of `BAT0`
+     - Widget should auto-detect, but may fail on some systems
+
+  2. **Network tools:**
+     - Requires `iw` for WiFi detection
+     - Install: `sudo apt install iw` (Debian/Ubuntu) or equivalent
+
+  3. **GPU detection:**
+     - NVIDIA: Requires official drivers and `nvidia-smi`
+     - AMD/Intel: Partial support, may need additional packages
+
+  <Tip>
+  Most issues are resolved by installing common system utilities.
+  </Tip>
+</Accordion>
+
+<Accordion title="FreeBSD compatibility">
+  **FreeBSD status:**
+
+  <Warning>
+  FreeBSD compatibility is currently in development. Some widgets may not work as expected.
+  </Warning>
+
+  Known limitations:
+  - Battery detection may not work
+  - Network detection may need adjustments
+  - Some widgets may require FreeBSD-specific tools
+
+  Consider testing widgets individually and reporting issues to the GitHub repository.
+</Accordion>
+
+## Configuration issues
+
+<Accordion title="Changes not taking effect">
+  **Symptoms:** Configuration changes in .tmux.conf don't appear after reloading.
+
+  **Solutions:**
+
+  1. **Reload configuration:**
+     ```bash
+     tmux source-file ~/.tmux.conf
+     # Or: prefix + : then type 'source-file ~/.tmux.conf'
+     ```
+
+  2. **Restart tmux completely:**
+     ```bash
+     tmux kill-server
+     tmux
+     ```
+
+  3. **Check for syntax errors:**
+     ```bash
+     # Look for error messages when sourcing
+     tmux source-file ~/.tmux.conf
+     ```
+
+  4. **Verify option names:**
+     - Ensure no typos in option names
+     - Options are case-sensitive
+     - Check hyphen vs underscore
+</Accordion>
+
+<Accordion title="Plugin options not working">
+  **Symptoms:** Dracula-specific options have no effect.
+
+  **Solutions:**
+
+  1. **Check option order:**
+     ```bash
+     # Dracula options must come BEFORE plugin initialization
+     set -g @dracula-plugins "battery cpu-usage"
+     set -g @dracula-show-powerline true
+     
+     # This must be at the END:
+     run '~/.tmux/plugins/tpm/tpm'
+     ```
+
+  2. **Reload after TPM install:**
+     - After installing with `prefix + I`
+     - Reload config again: `tmux source-file ~/.tmux.conf`
+
+  3. **Check for conflicting options:**
+     - Remove duplicate option definitions
+     - Later definitions override earlier ones
+</Accordion>
+
+## Getting help
+
+If you're still experiencing issues after trying these solutions:
+
+<Accordion title="How to report a bug">
+  1. **Check existing issues:**
+     - Visit the [GitHub issues page](https://github.com/dracula/tmux/issues)
+     - Search for similar problems
+
+  2. **Gather information:**
+     - Operating system and version
+     - tmux version: `tmux -V`
+     - Terminal emulator
+     - Relevant .tmux.conf settings
+
+  3. **Create a bug report:**
+     - Use the [bug report template](https://github.com/dracula/tmux/issues/new?template=bug-report.md)
+     - Include steps to reproduce
+     - Add screenshots if relevant
+     - Describe expected vs actual behavior
+
+  <Tip>
+  The more details you provide, the easier it is to diagnose and fix the issue.
+  </Tip>
+</Accordion>
+
+<Accordion title="Where to get support">
+  **Community resources:**
+
+  - **GitHub Issues:** Best for bug reports and feature requests
+    - [Report a bug](https://github.com/dracula/tmux/issues/new?template=bug-report.md)
+    - [Request a feature](https://github.com/dracula/tmux/issues/new?template=feature_request.md)
+
+  - **GitHub Discussions:** Best for questions and general discussion
+    - [Dracula theme discussions](https://github.com/dracula/dracula-theme/discussions)
+
+  - **Discord:** Best for real-time community help
+    - [Join Dracula Discord](https://draculatheme.com/discord-invite)
+
+  - **Twitter:** Best for updates and announcements
+    - [@draculatheme](https://twitter.com/draculatheme)
+</Accordion>
+
+## Debug mode
+
+For troubleshooting, you can enable verbose output:
+
+```bash
+# Run tmux in debug mode
+tmux -v
+
+# Or check tmux server info
+tmux info
+```
+
+To test widgets individually:
+
+```bash
+# Test with minimal config
+set -g @dracula-plugins "battery"
+# Then try adding widgets one at a time
+```
+
+<Tip>
+Create a minimal test configuration to isolate issues and determine if they're caused by plugin conflicts.
+</Tip>

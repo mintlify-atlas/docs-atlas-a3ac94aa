@@ -1,0 +1,156 @@
+---
+title: Status bar options
+description: Configure window flags, refresh rate, border contrast, and padding for the Dracula tmux status bar
+---
+
+## Window flags
+
+Tmux uses window flags to indicate the status of windows (current, last, zoomed, etc.). You can enable or disable these flags in the status bar.
+
+<ParamField path="@dracula-show-flags" type="boolean" default="false">
+  Display tmux window flags in the status bar.
+  
+  Window flags include:
+  - `*` - Current window
+  - `-` - Last window
+  - `#` - Window activity
+  - `!` - Window bell
+  - `~` - Window silence
+  - `Z` - Window zoomed
+</ParamField>
+
+```bash
+set -g @dracula-show-flags true
+```
+
+## Refresh rate
+
+Control how frequently the status bar updates. This affects dynamic plugins that display changing information like CPU usage, GPU stats, memory usage, and music players.
+
+<ParamField path="@dracula-refresh-rate" type="number" default="5">
+  The refresh rate for the status bar in seconds. Can accept any number.
+  
+  Affects these plugins:
+  - cpu-usage
+  - gpu-usage, gpu-ram-usage, gpu-power-draw
+  - mpc
+  - spotify-tui
+  - spr
+  - terraform
+  - synchronize-panes
+</ParamField>
+
+```bash
+# Update every 5 seconds (default)
+set -g @dracula-refresh-rate 5
+
+# Update more frequently
+set -g @dracula-refresh-rate 2
+
+# Update less frequently to reduce CPU usage
+set -g @dracula-refresh-rate 10
+```
+
+<Tip>
+Increasing the refresh rate (using a smaller number) provides more real-time data but uses more CPU resources.
+</Tip>
+
+## Border contrast
+
+Enable high contrast for pane borders to make them more visible.
+
+<ParamField path="@dracula-border-contrast" type="boolean" default="false">
+  Enable high contrast pane borders for better visibility when working with multiple panes.
+</ParamField>
+
+```bash
+set -g @dracula-border-contrast true
+```
+
+## Empty plugins
+
+Control whether plugins should display when they have no data.
+
+<ParamField path="@dracula-show-empty-plugins" type="boolean" default="true">
+  Hide plugins when they return no data. Useful for keeping your status bar clean.
+  
+  For example, the git plugin won't show when not in a git repository, or the battery plugin won't show on desktop machines.
+</ParamField>
+
+```bash
+set -g @dracula-show-empty-plugins false
+```
+
+<Note>
+This works best when combined with plugins that have specific "hide" options, like `@dracula-weather-hide-errors` or `@dracula-no-battery-label false`.
+</Note>
+
+## Plugin padding
+
+Customize the spacing around plugins in the status bar. You can use whitespace or any character for padding.
+
+<ParamField path="@dracula-left-pad" type="string" default="' '">
+  Padding character(s) on the left side of each plugin. By default, this is one space.
+  
+  Set to `false` to remove all left padding.
+</ParamField>
+
+<ParamField path="@dracula-right-pad" type="string" default="' '">
+  Padding character(s) on the right side of each plugin. By default, this is one space.
+  
+  Set to `false` to remove all right padding.
+</ParamField>
+
+<CodeGroup>
+
+```bash Default padding
+# One space on each side (default behavior)
+set -g @dracula-left-pad ' '
+set -g @dracula-right-pad ' '
+```
+
+```bash Custom padding
+# Use custom characters for visual separation
+set -g @dracula-left-pad ' ° '
+set -g @dracula-right-pad ' ° '
+```
+
+```bash Multiple spaces
+# Add more spacing between plugins
+set -g @dracula-left-pad '  '
+set -g @dracula-right-pad '  '
+```
+
+```bash No padding
+# Remove all padding for a compact look
+set -g @dracula-left-pad false
+set -g @dracula-right-pad false
+```
+
+</CodeGroup>
+
+<Warning>
+When removing padding, use the literal value `false`, not an empty string or `"false"`.
+</Warning>
+
+## Example configuration
+
+Here's a complete example combining all status bar options:
+
+```bash
+# Enable window flags
+set -g @dracula-show-flags true
+
+# Update every 3 seconds
+set -g @dracula-refresh-rate 3
+
+# Enable high contrast borders
+set -g @dracula-border-contrast true
+
+# Hide plugins with no data
+set -g @dracula-show-empty-plugins false
+
+# Add custom padding with dots
+set -g @dracula-left-pad ' • '
+set -g @dracula-right-pad ' • '
+```

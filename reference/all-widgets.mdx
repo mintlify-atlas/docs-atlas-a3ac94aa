@@ -1,0 +1,881 @@
+---
+title: All widgets
+description: Complete alphabetical reference of all available widgets in Dracula tmux
+---
+
+This page provides a comprehensive reference of all widgets available in Dracula tmux. Each widget can be added to your status bar by including its name in the `@dracula-plugins` configuration option.
+
+<Note>
+The order you define plugins in `@dracula-plugins` determines their order on the status bar from left to right.
+</Note>
+
+## Alphabetical widget reference
+
+<Accordion title="attached-clients">
+  **Description:** Displays the number of clients attached to the current tmux session.
+
+  <ParamField path="@dracula-clients-minimum" type="number" default="1">
+    Set the minimum number of clients to show (otherwise, show nothing)
+  </ParamField>
+
+  <ParamField path="@dracula-clients-singular" type="string" default="client">
+    Set the label when there is one client
+  </ParamField>
+
+  <ParamField path="@dracula-clients-plural" type="string" default="clients">
+    Set the label when there are multiple clients
+  </ParamField>
+
+  **Example:**
+  ```bash
+  set -g @dracula-plugins "attached-clients"
+  set -g @dracula-clients-minimum 1
+  set -g @dracula-clients-singular client
+  set -g @dracula-clients-plural clients
+  ```
+</Accordion>
+
+<Accordion title="battery">
+  **Description:** Provides information about battery charge level, charging status, and AC power connection. Detects when running on desktop PCs with no battery.
+
+  <ParamField path="@dracula-battery-label" type="string" default="Battery">
+    Display any icon or text for the battery label. Set to `false` to use only Nerd Font icons.
+  </ParamField>
+
+  <ParamField path="@dracula-show-battery-status" type="boolean" default="false">
+    Use Nerd Font icons to display battery charge level and charging status
+  </ParamField>
+
+  <ParamField path="@dracula-no-battery-label" type="string" default="No Battery">
+    Text to display when no battery is detected. Set to `false` to hide the widget entirely.
+  </ParamField>
+
+  <ParamField path="@dracula-battery-separator" type="string" default=" ">
+    Separator between multiple batteries
+  </ParamField>
+
+  **Icons when using `@dracula-show-battery-status`:**
+  - Discharging: 󰂎 󰁺 󰁻 󰁼 󰁽 󰁾 󰁿 󰂀 󰂁 󰂂 󰁹
+  - Charging: 󰢟 󰢜 󰂆 󰂇 󰂈 󰢝 󰂉 󰢞 󰂊 󰂋 󰂅
+  - AC only: 
+  - Unknown: 
+
+  **Example:**
+  ```bash
+  set -g @dracula-plugins "battery"
+  set -g @dracula-battery-label "🦇 "
+  set -g @dracula-show-battery-status true
+  ```
+
+  <Tip>
+  For multiple batteries, split labels with `\n`: `set -g @dracula-battery-label "1:\n2:"`
+  </Tip>
+</Accordion>
+
+<Accordion title="compact-alt">
+  **Description:** Allows switching to an alternate list of widgets when the terminal becomes narrow. Useful for responsive layouts.
+
+  <ParamField path="@dracula-narrow-plugins" type="string" required>
+    Space-separated list of plugins to show in narrow mode. Must include `compact-alt` to switch back.
+  </ParamField>
+
+  <ParamField path="@dracula-compact-min-width" type="number" default="140">
+    Terminal width threshold below which narrow mode activates
+  </ParamField>
+
+  <ParamField path="@dracula-config-path" type="string" required>
+    Path to your tmux config file (needed to reload config when switching)
+  </ParamField>
+
+  <ParamField path="@dracula-compact-alt-verbose" type="boolean" default="false">
+    Show window width and whether narrow mode is active
+  </ParamField>
+
+  <Warning>
+  Never manually set `@dracula-narrow-mode` - this is managed automatically by the widget.
+  </Warning>
+
+  **Example:**
+  ```bash
+  set -g @dracula-plugins "compact-alt battery network weather"
+  set -g @dracula-narrow-plugins "compact-alt battery network"
+  set -g @dracula-compact-min-width 140
+  set -g @dracula-config-path "$HOME/.config/tmux/tmux.conf"
+  ```
+</Accordion>
+
+<Accordion title="continuum">
+  **Description:** Shows tmux-continuum save status and timing information.
+
+  <ParamField path="@dracula-continuum-mode" type="string" default="countdown">
+    Output mode. Options:
+    - `countdown`: T- countdown to next save
+    - `time`: Time since last save
+    - `alert`: Hide if no recent save
+    - `interval`: Show continuum save interval
+  </ParamField>
+
+  <ParamField path="@dracula-continuum-time-threshold" type="number" default="15">
+    Seconds threshold for showing last save in alert mode
+  </ParamField>
+
+  **Example:**
+  ```bash
+  set -g @dracula-plugins "continuum"
+  set -g @dracula-continuum-mode countdown
+  set -g @dracula-continuum-time-threshold 60
+  ```
+</Accordion>
+
+<Accordion title="cpu-arch">
+  **Description:** Displays the CPU architecture (e.g., x86_64, arm64).
+
+  <ParamField path="@dracula-cpu-arch-label" type="string" default="">
+    Label or icon to display before the CPU architecture
+  </ParamField>
+
+  **Example:**
+  ```bash
+  set -g @dracula-plugins "cpu-arch"
+  set -g @dracula-cpu-arch-label "󰍛 "
+  ```
+</Accordion>
+
+<Accordion title="cpu-usage">
+  **Description:** Displays CPU usage as percentage or load average (Linux only).
+
+  <ParamField path="@dracula-cpu-display-load" type="boolean" default="false">
+    Display load average instead of percentage (Linux only). Shows 1, 5, and 15 minute averages.
+  </ParamField>
+
+  <ParamField path="@dracula-cpu-usage-label" type="string" default="CPU">
+    Label or icon to display before CPU usage
+  </ParamField>
+
+  <Note>
+  Affected by global `@dracula-refresh-rate` setting.
+  </Note>
+
+  **Suggested Nerd Font icons:** 󰻟 󰻠 󰍛 󰘚
+
+  **Example:**
+  ```bash
+  set -g @dracula-plugins "cpu-usage"
+  set -g @dracula-cpu-usage-label " "
+  set -g @dracula-cpu-display-load true
+  ```
+</Accordion>
+
+<Accordion title="cwd">
+  **Description:** Displays the current working directory path, with home directory shortened to `~`.
+
+  <ParamField path="@dracula-cwd-max-dirs" type="number" default="0">
+    Maximum number of directories to display (0 = unlimited)
+  </ParamField>
+
+  <ParamField path="@dracula-cwd-max-chars" type="number" default="0">
+    Maximum number of characters to display (0 = unlimited)
+  </ParamField>
+
+  **Example:**
+  ```bash
+  set -g @dracula-plugins "cwd"
+  set -g @dracula-cwd-max-dirs 3
+  set -g @dracula-cwd-max-chars 50
+  ```
+</Accordion>
+
+<Accordion title="fossil">
+  **Description:** Displays information about the current Fossil repository.
+
+  <Warning>
+  This widget is currently under development.
+  </Warning>
+</Accordion>
+
+<Accordion title="git">
+  **Description:** Displays information about the current Git repository, including branch name, changes, and sync status.
+
+  <ParamField path="@dracula-git-disable-status" type="boolean" default="false">
+    Hide details of Git changes
+  </ParamField>
+
+  <ParamField path="@dracula-git-show-current-symbol" type="string" default="✓">
+    Symbol to show when branch is up to date with HEAD
+  </ParamField>
+
+  <ParamField path="@dracula-git-show-diff-symbol" type="string" default="!">
+    Symbol to show when branch diverges from HEAD
+  </ParamField>
+
+  <ParamField path="@dracula-git-no-repo-message" type="string" default="">
+    Message to show when pane has no Git repository
+  </ParamField>
+
+  <ParamField path="@dracula-git-no-untracked-files" type="boolean" default="false">
+    Hide untracked files from local changes count
+  </ParamField>
+
+  <ParamField path="@dracula-git-show-remote-status" type="boolean" default="false">
+    Show remote tracking branch with diverge/sync state
+  </ParamField>
+
+  <ParamField path="@dracula-git-show-repo-name" type="boolean" default="false">
+    Show repository name in status bar
+  </ParamField>
+
+  <Tip>
+  Avoid using bash special characters like `$`, `*`, and `!` in symbol settings.
+  </Tip>
+
+  **Example:**
+  ```bash
+  set -g @dracula-plugins "git"
+  set -g @dracula-git-show-current-symbol ✓
+  set -g @dracula-git-show-remote-status true
+  set -g @dracula-git-show-repo-name true
+  ```
+</Accordion>
+
+<Accordion title="gpu-usage">
+  **Description:** Displays GPU computational usage. Part of the GPU info widget family.
+
+  <ParamField path="@dracula-force-gpu" type="string">
+    Force detection of specific GPU brand (e.g., "NVIDIA"). Use if auto-detection fails.
+  </ParamField>
+
+  <ParamField path="@dracula-gpu-usage-label" type="string" default="GPU">
+    Label or icon to display before GPU usage
+  </ParamField>
+
+  **Hardware support:**
+  - Full support: NVIDIA GPUs on Linux with official drivers
+  - Partial support: Apple M-chips on macOS, AMD and Intel on Linux
+
+  <Note>
+  Affected by global `@dracula-refresh-rate` setting.
+  </Note>
+
+  **Suggested Nerd Font icons:** 󰢮
+
+  **Example:**
+  ```bash
+  set -g @dracula-plugins "gpu-usage"
+  set -g @dracula-gpu-usage-label "󰢮 "
+  ```
+</Accordion>
+
+<Accordion title="gpu-ram-usage">
+  **Description:** Displays GPU VRAM usage. Part of the GPU info widget family.
+
+  <ParamField path="@dracula-gpu-vram-percent" type="boolean" default="false">
+    Display VRAM usage as percentage instead of GB
+  </ParamField>
+
+  <ParamField path="@dracula-gpu-vram-used-accuracy" type="string" default=".0f">
+    Decimal places for used VRAM (e.g., ".2f" for 2 decimal places)
+  </ParamField>
+
+  <ParamField path="@dracula-gpu-vram-total-accuracy" type="string" default=".0f">
+    Decimal places for total VRAM (e.g., ".1f" for 1 decimal place)
+  </ParamField>
+
+  <ParamField path="@dracula-gpu-vram-label" type="string" default="VRAM">
+    Label or icon to display before VRAM usage
+  </ParamField>
+
+  **Example:**
+  ```bash
+  set -g @dracula-plugins "gpu-ram-usage"
+  set -g @dracula-gpu-vram-label "󰢮 "
+  set -g @dracula-gpu-vram-used-accuracy ".2f"
+  ```
+</Accordion>
+
+<Accordion title="gpu-power-draw">
+  **Description:** Displays GPU power consumption. Part of the GPU info widget family.
+
+  <ParamField path="@dracula-gpu-power-percent" type="boolean" default="false">
+    Display power usage as percentage instead of watts
+  </ParamField>
+
+  <ParamField path="@dracula-gpu-power-label" type="string" default="Power">
+    Label or icon to display before power draw
+  </ParamField>
+
+  **Example:**
+  ```bash
+  set -g @dracula-plugins "gpu-power-draw"
+  set -g @dracula-gpu-power-label "󰢮 "
+  ```
+</Accordion>
+
+<Accordion title="hg">
+  **Description:** Displays information about the current Mercurial (hg) repository.
+
+  <ParamField path="@dracula-hg-disable-status" type="boolean" default="false">
+    Hide details of Mercurial changes
+  </ParamField>
+
+  <ParamField path="@dracula-hg-show-current-symbol" type="string" default="✓">
+    Symbol to show when branch is up to date with HEAD
+  </ParamField>
+
+  <ParamField path="@dracula-hg-show-diff-symbol" type="string" default="!">
+    Symbol to show when branch diverges from HEAD
+  </ParamField>
+
+  <ParamField path="@dracula-hg-no-repo-message" type="string" default="">
+    Message to show when pane has no Mercurial repository
+  </ParamField>
+
+  <ParamField path="@dracula-hg-no-untracked-files" type="boolean" default="false">
+    Hide untracked files from local changes count
+  </ParamField>
+
+  **Example:**
+  ```bash
+  set -g @dracula-plugins "hg"
+  set -g @dracula-hg-show-current-symbol ✓
+  ```
+</Accordion>
+
+<Accordion title="krbtgt">
+  **Description:** Displays Kerberos TGT (Ticket Granting Ticket) expiration information.
+
+  <ParamField path="@dracula-krbtgt-principal" type="string" required>
+    The principal to check TGT expiration for (with or without REALM)
+  </ParamField>
+
+  **Example:**
+  ```bash
+  set -g @dracula-plugins "krbtgt"
+  set -g @dracula-krbtgt-principal "principal"
+  ```
+</Accordion>
+
+<Accordion title="kubernetes-context">
+  **Description:** Displays the current Kubernetes context.
+
+  <ParamField path="@dracula-kubernetes-context-label" type="string" default="">
+    Prefix label before the context name
+  </ParamField>
+
+  <ParamField path="@dracula-kubernetes-hide-user" type="boolean" default="false">
+    Hide user from the context string
+  </ParamField>
+
+  <ParamField path="@dracula-kubernetes-eks-hide-arn" type="boolean" default="false">
+    Show only cluster name, hiding ARN (EKS only)
+  </ParamField>
+
+  <ParamField path="@dracula-kubernetes-eks-extract-account" type="boolean" default="false">
+    Extract AWS account as prefix to cluster name (EKS only)
+  </ParamField>
+
+  **Example:**
+  ```bash
+  set -g @dracula-plugins "kubernetes-context"
+  set -g @dracula-kubernetes-context-label "☸ "
+  set -g @dracula-kubernetes-hide-user true
+  ```
+</Accordion>
+
+<Accordion title="libreview">
+  **Description:** Retrieves and displays continuous glucose monitoring (CGM) data from the LibreView API. Caches data to minimize API requests and shows latest glucose level with trend indicator.
+
+  <Note>
+  See the libreview script in the `scripts/libre.sh` file for setup instructions.
+  </Note>
+
+  **Example:**
+  ```bash
+  set -g @dracula-plugins "libreview"
+  ```
+</Accordion>
+
+<Accordion title="mac-player">
+  **Description:** Displays music information from native macOS players including Spotify, Apple Music, and browser players (YouTube, Spotify web).
+
+  <ParamField path="@dracula-mac-player-play-icon" type="string" default="♪ ">
+    Icon to display when music is playing
+  </ParamField>
+
+  <ParamField path="@dracula-mac-player-pause-icon" type="string" default="❚❚ ">
+    Icon to display when music is paused
+  </ParamField>
+
+  <ParamField path="@dracula-mac-player-length" type="number" default="25">
+    Maximum length of the displayed text
+  </ParamField>
+
+  <ParamField path="@dracula-mac-player-remote" type="boolean" default="false">
+    Enable remote control keybindings
+  </ParamField>
+
+  <ParamField path="@dracula-mac-player-app" type="string">
+    Specify app to control: "Music" or "Spotify"
+  </ParamField>
+
+  <ParamField path="@dracula-mac-player-remote-play-pause" type="string" default="P">
+    Keybind for play/pause (prefix + key)
+  </ParamField>
+
+  <ParamField path="@dracula-mac-player-remote-back" type="string" default="R">
+    Keybind for previous track (prefix + key)
+  </ParamField>
+
+  <ParamField path="@dracula-mac-player-remote-next" type="string" default="N">
+    Keybind for next track (prefix + key)
+  </ParamField>
+
+  **Supported players:**
+  - Native: Spotify, Apple Music
+  - Browser: YouTube (youtube.com/watch), Spotify Web (open.spotify.com) - requires Chrome or Safari
+
+  **Example:**
+  ```bash
+  set -g @dracula-plugins "mac-player"
+  set -g @dracula-mac-player-remote true
+  set -g @dracula-mac-player-app "Spotify"
+  ```
+</Accordion>
+
+<Accordion title="mpc">
+  **Description:** Displays music information from Music Player Daemon (mpd) via mpc.
+
+  <ParamField path="@dracula-mpc-format" type="string" default="%title% - %artist%">
+    Format string for displayed music information
+  </ParamField>
+
+  <Note>
+  Affected by global `@dracula-refresh-rate` setting.
+  </Note>
+
+  **Example:**
+  ```bash
+  set -g @dracula-plugins "mpc"
+  set -g @dracula-mpc-format "%title% - %artist%"
+  ```
+</Accordion>
+
+<Accordion title="network">
+  **Description:** Displays network connection status: offline, ethernet connected, or WiFi with SSID. By default, only displays WiFi with internet access.
+
+  <ParamField path="@dracula-network-hosts" type="string" default="1.1.1.1 8.8.8.8">
+    Space-separated list of hosts to ping for connectivity check. Use local IPs to detect networks without internet.
+  </ParamField>
+
+  <ParamField path="@dracula-network-ethernet-label" type="string" default="Eth">
+    Label or icon for ethernet connections
+  </ParamField>
+
+  <ParamField path="@dracula-network-offline-label" type="string" default="Offline">
+    Label or icon when offline
+  </ParamField>
+
+  <ParamField path="@dracula-network-wifi-label" type="string" default="WiFi">
+    Label or icon for WiFi connections
+  </ParamField>
+
+  **Suggested Nerd Font icons:**
+  - Ethernet: 󰈀 󰒪 󰒍 󰌗 󰌘
+  - Offline: 󰖪  󱍢
+  - WiFi:  󰖩  󰘊 󰒢
+
+  <Warning>
+  If `iw` is only in root's PATH, WiFi connections may be detected as ethernet.
+  </Warning>
+
+  **Example:**
+  ```bash
+  set -g @dracula-plugins "network"
+  set -g @dracula-network-ethernet-label "󰈀 Eth"
+  set -g @dracula-network-wifi-label " "
+  ```
+</Accordion>
+
+<Accordion title="network-bandwidth">
+  **Description:** Displays current upload and download speeds per second for a network interface.
+
+  <ParamField path="@dracula-network-bandwidth" type="string" required>
+    Network interface to monitor (e.g., "eth0", "wlan0", "eno0")
+  </ParamField>
+
+  <ParamField path="@dracula-network-bandwidth-show-interface" type="boolean" default="false">
+    Display the interface name alongside speeds
+  </ParamField>
+
+  <ParamField path="@dracula-network-bandwidth-interval" type="number">
+    Refresh interval in seconds (checks as frequently as possible by default)
+  </ParamField>
+
+  **Example:**
+  ```bash
+  set -g @dracula-plugins "network-bandwidth"
+  set -g @dracula-network-bandwidth "wlan0"
+  set -g @dracula-network-bandwidth-show-interface true
+  set -g @dracula-network-bandwidth-interval 5
+  ```
+</Accordion>
+
+<Accordion title="network-ping">
+  **Description:** Displays current ping latency to a specified server.
+
+  <ParamField path="@dracula-ping-server" type="string" default="google.com">
+    Server hostname or IP address to ping
+  </ParamField>
+
+  <ParamField path="@dracula-ping-rate" type="number" default="5">
+    How often to ping, in seconds
+  </ParamField>
+
+  **Example:**
+  ```bash
+  set -g @dracula-plugins "network-ping"
+  set -g @dracula-ping-server "google.com"
+  set -g @dracula-ping-rate 5
+  ```
+</Accordion>
+
+<Accordion title="network-public-ip">
+  **Description:** Displays your public IP address by querying ifconfig.me.
+
+  <ParamField path="@dracula-network-public-ip-label" type="string" default="">
+    Label or icon to display before the IP address
+  </ParamField>
+
+  **Suggested Nerd Font icon:** 󰖟
+
+  **Example:**
+  ```bash
+  set -g @dracula-plugins "network-public-ip"
+  set -g @dracula-network-public-ip-label "󰖟 "
+  ```
+</Accordion>
+
+<Accordion title="network-vpn">
+  **Description:** Displays whether a VPN connection is active. Fully supports Tailscale exit nodes on Linux and macOS.
+
+  <ParamField path="@dracula-network-vpn-verbose" type="boolean" default="false">
+    Show VPN IP address or Tailscale exit node name
+  </ParamField>
+
+  <ParamField path="@dracula-network-vpn-label" type="string" default="VPN">
+    Label or icon to display for VPN status
+  </ParamField>
+
+  **Suggested Nerd Font icon:** 󰌘
+
+  **Example:**
+  ```bash
+  set -g @dracula-plugins "network-vpn"
+  set -g @dracula-network-vpn-verbose true
+  set -g @dracula-network-vpn-label "󰌘 "
+  ```
+</Accordion>
+
+<Accordion title="playerctl">
+  **Description:** Displays music information from playerctl.
+
+  <ParamField path="@dracula-playerctl-format" type="string" default="►  {{ artist }} - {{ title }}">
+    Format string for playerctl metadata display
+  </ParamField>
+
+  **Example:**
+  ```bash
+  set -g @dracula-plugins "playerctl"
+  set -g @dracula-playerctl-format "►  {{ artist }} - {{ title }}"
+  ```
+</Accordion>
+
+<Accordion title="ram-usage">
+  **Description:** Displays system RAM usage in GB.
+
+  <ParamField path="@dracula-ram-usage-label" type="string" default="RAM">
+    Label or icon to display before RAM usage
+  </ParamField>
+
+  **Suggested Nerd Font icons:**  󰍛 󰘚
+
+  **Example:**
+  ```bash
+  set -g @dracula-plugins "ram-usage"
+  set -g @dracula-ram-usage-label " "
+  ```
+</Accordion>
+
+<Accordion title="spotify-tui">
+  **Description:** Displays music information from spotify-tui. Requires spotify-tui to be installed.
+
+  <ParamField path="@dracula-spotify-tui-format" type="string" default="%f %s %t - %a">
+    Format string for spotify-tui display
+  </ParamField>
+
+  <ParamField path="@dracula-spotify-tui-max-len" type="number" default="0">
+    Maximum display length (0 = unlimited)
+  </ParamField>
+
+  <Note>
+  Affected by global `@dracula-refresh-rate` setting.
+  </Note>
+
+  **Example:**
+  ```bash
+  set -g @dracula-plugins "spotify-tui"
+  set -g @dracula-spotify-tui-format "%t - %a"
+  set -g @dracula-spotify-tui-max-len 30
+  ```
+</Accordion>
+
+<Accordion title="spr">
+  **Description:** Displays music information from spotify-player. Requires spotify-player to be installed. Includes experimental remote control feature.
+
+  <ParamField path="@dracula-spr-play-icon" type="string" default="♪ ">
+    Icon to display when music is playing
+  </ParamField>
+
+  <ParamField path="@dracula-spr-pause-icon" type="string" default="❚❚ ">
+    Icon to display when music is paused
+  </ParamField>
+
+  <ParamField path="@dracula-spr-remote" type="boolean" default="false">
+    Enable remote control keybindings (requires spotify-player-daemon)
+  </ParamField>
+
+  <ParamField path="@dracula-spr-remote-play-pause" type="string" default="P">
+    Keybind for play/pause (prefix + key)
+  </ParamField>
+
+  <ParamField path="@dracula-spr-remote-back" type="string" default="R">
+    Keybind for previous track (prefix + key)
+  </ParamField>
+
+  <ParamField path="@dracula-spr-remote-next" type="string" default="N">
+    Keybind for next track (prefix + key)
+  </ParamField>
+
+  <Note>
+  Affected by global `@dracula-refresh-rate` setting.
+  </Note>
+
+  <Warning>
+  Remote feature is experimental and may limit widget display on macOS.
+  </Warning>
+
+  **Example:**
+  ```bash
+  set -g @dracula-plugins "spr"
+  set -g @dracula-spr-remote true
+  ```
+</Accordion>
+
+<Accordion title="ssh-session">
+  **Description:** Displays current username@host combination, both locally and when connected via SSH.
+
+  <ParamField path="@dracula-show-ssh-only-when-connected" type="boolean" default="false">
+    Hide widget when not connected via SSH
+  </ParamField>
+
+  <ParamField path="@dracula-show-ssh-session-port" type="boolean" default="false">
+    Show SSH session port number
+  </ParamField>
+
+  **Suggested Nerd Font icons:** 󰣀
+
+  **Example:**
+  ```bash
+  set -g @dracula-plugins "ssh-session"
+  set -g @dracula-show-ssh-only-when-connected true
+  set -g @dracula-show-ssh-session-port true
+  ```
+</Accordion>
+
+<Accordion title="synchronize-panes">
+  **Description:** Displays whether tmux panes are currently synchronized.
+
+  <ParamField path="@dracula-synchronize-panes-label" type="string" default="Sync">
+    Label to display for synchronized panes
+  </ParamField>
+
+  <ParamField path="@dracula-synchronize-panes-refresh-rate" type="number">
+    Custom refresh rate for this widget only (overrides global rate)
+  </ParamField>
+
+  <ParamField path="@dracula-synchronize-panes-auto-hide" type="boolean" default="false">
+    Automatically hide label when sync is off
+  </ParamField>
+
+  <Note>
+  Widget-specific refresh rate only affects this widget, not the global `@dracula-refresh-rate`.
+  </Note>
+
+  **Example:**
+  ```bash
+  set -g @dracula-plugins "synchronize-panes"
+  set -g @dracula-synchronize-panes-label "Sync"
+  set -g @dracula-synchronize-panes-auto-hide true
+  set -g @dracula-synchronize-panes-refresh-rate 0.5
+  ```
+</Accordion>
+
+<Accordion title="sys-temp">
+  **Description:** Displays the system temperature.
+
+  **Example:**
+  ```bash
+  set -g @dracula-plugins "sys-temp"
+  ```
+</Accordion>
+
+<Accordion title="terraform">
+  **Description:** Displays Terraform workspace information.
+
+  <ParamField path="@dracula-terraform-label" type="string" default="">
+    Label or icon to display before Terraform info
+  </ParamField>
+
+  <Note>
+  Affected by global `@dracula-refresh-rate` setting.
+  </Note>
+
+  <Warning>
+  This widget is currently under development.
+  </Warning>
+
+  **Example:**
+  ```bash
+  set -g @dracula-plugins "terraform"
+  set -g @dracula-terraform-label ""
+  ```
+</Accordion>
+
+<Accordion title="time">
+  **Description:** Displays current date and time with customizable format.
+
+  <ParamField path="@dracula-show-timezone" type="boolean" default="true">
+    Show timezone in display
+  </ParamField>
+
+  <ParamField path="@dracula-day-month" type="boolean" default="false">
+    Swap date format to day/month instead of month/day
+  </ParamField>
+
+  <ParamField path="@dracula-military-time" type="boolean" default="false">
+    Use 24-hour time format
+  </ParamField>
+
+  <ParamField path="@dracula-time-format" type="string">
+    Custom time format string (e.g., "%F %R" for "2023-01-01 14:00")
+  </ParamField>
+
+  <Tip>
+  See the [date man page](https://man7.org/linux/man-pages/man1/date.1.html) for format symbols.
+  </Tip>
+
+  **Example:**
+  ```bash
+  set -g @dracula-plugins "time"
+  set -g @dracula-military-time true
+  set -g @dracula-show-timezone false
+  set -g @dracula-time-format "%F %R"
+  ```
+</Accordion>
+
+<Accordion title="tmux-ram-usage">
+  **Description:** Displays RAM currently used by the tmux server process.
+
+  <ParamField path="@dracula-tmux-ram-usage-label" type="string" default="">
+    Label or icon to display before tmux RAM usage
+  </ParamField>
+
+  **Suggested Nerd Font icons:**  󰍛 󰘚
+
+  **Example:**
+  ```bash
+  set -g @dracula-plugins "tmux-ram-usage"
+  set -g @dracula-tmux-ram-usage-label " "
+  ```
+</Accordion>
+
+<Accordion title="uptime">
+  **Description:** Shows how long the system has been running.
+
+  <ParamField path="@dracula-uptime-label" type="string" default="">
+    Label or icon to display before uptime
+  </ParamField>
+
+  **Suggested Nerd Font icon:** 󱎫
+
+  **Example:**
+  ```bash
+  set -g @dracula-plugins "uptime"
+  set -g @dracula-uptime-label "󱎫 "
+  ```
+</Accordion>
+
+<Accordion title="weather">
+  **Description:** Displays weather information for a specified location with temperature and forecast icon.
+
+  <ParamField path="@dracula-show-fahrenheit" type="boolean" default="true">
+    Use Fahrenheit instead of Celsius
+  </ParamField>
+
+  <ParamField path="@dracula-fixed-location" type="string">
+    Manually set location (city name)
+  </ParamField>
+
+  <ParamField path="@dracula-show-location" type="boolean" default="true">
+    Show location name in display
+  </ParamField>
+
+  <ParamField path="@dracula-weather-hide-errors" type="boolean" default="false">
+    Hide error messages (prints empty string instead of "Weather Unavailable")
+  </ParamField>
+
+  **Forecast icons:** ☀ (sunny), ☁ (cloudy), ☂ (rainy), ❄ (snowy)
+
+  <Tip>
+  Combine with `@dracula-show-empty-plugins false` to hide the widget when errors occur.
+  </Tip>
+
+  **Example:**
+  ```bash
+  set -g @dracula-plugins "weather"
+  set -g @dracula-show-fahrenheit false
+  set -g @dracula-fixed-location "Tokyo"
+  set -g @dracula-weather-hide-errors true
+  ```
+</Accordion>
+
+<Accordion title="custom">
+  **Description:** Run custom bash scripts as widgets.
+
+  To create a custom widget:
+  1. Place your bash script in the `scripts` directory of the dracula/tmux plugin
+  2. Add it to `@dracula-plugins` as `custom:script-name.sh`
+
+  **Example:**
+  ```bash
+  # Create custom script at: ~/.tmux/plugins/tmux/scripts/my-widget.sh
+  set -g @dracula-plugins "custom:my-widget.sh"
+  ```
+
+  <Tip>
+  Custom scripts are useful for testing new widget ideas or integrating project-specific information.
+  </Tip>
+</Accordion>
+
+## Per-widget color customization
+
+Each widget's foreground and background colors can be customized:
+
+```bash
+# Available colors: white, gray, dark_gray, light_purple, dark_purple, cyan, green, orange, red, pink, yellow
+set -g @dracula-[plugin-name]-colors "[background] [foreground]"
+
+# Example:
+set -g @dracula-cpu-usage-colors "pink dark_gray"
+```
+
+For advanced color theming, see the [Color theming documentation](/theming/overview).

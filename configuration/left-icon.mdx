@@ -1,0 +1,265 @@
+---
+title: Left icon customization
+description: Configure the left icon with static text, hostname, session name, or custom tmux format variables
+---
+
+## Overview
+
+The left icon appears on the far left of your tmux status bar. It can display static text, your hostname, the current session name, or any tmux format variable.
+
+## Basic usage
+
+Set the left icon to any static text or tmux format variable:
+
+<ParamField path="@dracula-show-left-icon" type="string">
+  The content to display in the left icon. Can be static text or tmux format variables.
+  
+  Supports any tmux format variable for dynamic content.
+</ParamField>
+
+```bash
+# Static text
+set -g @dracula-show-left-icon "tmux"
+
+# Show hostname
+set -g @dracula-show-left-icon "#h"
+
+# Show session name
+set -g @dracula-show-left-icon "#S"
+```
+
+## Tmux format variables
+
+You can use any tmux format variable in the left icon. Here are the most commonly used ones:
+
+<ParamField path="#H" type="format">
+  Hostname of local host (fully qualified domain name).
+  
+  Example: `mycomputer.local`
+</ParamField>
+
+<ParamField path="#h" type="format">
+  Hostname of local host without domain name.
+  
+  Example: `mycomputer`
+</ParamField>
+
+<ParamField path="#S" type="format">
+  Name of the current tmux session.
+  
+  Example: `main`, `work`, `dev`
+  
+  **Tip:** Use `tmux rename-session` (or create an alias like `alias trs='tmux rename-session'`) to set meaningful session names.
+</ParamField>
+
+<ParamField path="#W" type="format">
+  Name of the current window.
+  
+  Example: `bash`, `vim`, `1:editor`
+</ParamField>
+
+<CodeGroup>
+
+```bash Hostname only
+set -g @dracula-show-left-icon "#h"
+```
+
+```bash Session name only
+set -g @dracula-show-left-icon "#S"
+```
+
+```bash Hostname and session
+set -g @dracula-show-left-icon "#h | #S"
+```
+
+```bash Full hostname and session
+set -g @dracula-show-left-icon "#H | #S"
+```
+
+```bash Window and session
+set -g @dracula-show-left-icon "#S:#W"
+```
+
+</CodeGroup>
+
+<Tip>
+Combining hostname and session name is especially useful when:
+- You use tmux on multiple machines (SSH)
+- You run multiple tmux sessions simultaneously
+- You want quick context about your current environment
+</Tip>
+
+## Advanced format variables
+
+Besides the shorthand format variables like `#H`, you can use any tmux format variable with the full syntax `#{variable_name}`. This is equivalent to the shorthand versions:
+
+```bash
+# These are equivalent
+set -g @dracula-show-left-icon "#h"
+set -g @dracula-show-left-icon "#{host}"
+
+# These are equivalent
+set -g @dracula-show-left-icon "#S"
+set -g @dracula-show-left-icon "#{session_name}"
+```
+
+<Note>
+For a complete list of available format variables, see the [tmux manual page](https://man.openbsd.org/tmux.1#FORMATS).
+</Note>
+
+## Icon padding
+
+Control the spacing around the left icon content:
+
+<ParamField path="@dracula-left-icon-padding" type="number" default="1">
+  The number of spaces to pad around the left icon content.
+  
+  Set to `0` to disable padding.
+</ParamField>
+
+<CodeGroup>
+
+```bash Default padding
+# One space on each side (default)
+set -g @dracula-show-left-icon "#S"
+set -g @dracula-left-icon-padding 1
+# Result: " main "
+```
+
+```bash No padding
+# Remove all padding
+set -g @dracula-show-left-icon "#S"
+set -g @dracula-left-icon-padding 0
+# Result: "main"
+```
+
+```bash Extra padding
+# More spacing for emphasis
+set -g @dracula-show-left-icon "#S"
+set -g @dracula-left-icon-padding 3
+# Result: "   main   "
+```
+
+</CodeGroup>
+
+## Common use cases
+
+<Accordion title="Multiple machines via SSH">
+
+If you use tmux on multiple machines, display the hostname to know where you are:
+
+```bash
+set -g @dracula-show-left-icon "#h"
+```
+
+Or combine it with the session name:
+
+```bash
+set -g @dracula-show-left-icon "#h | #S"
+```
+
+</Accordion>
+
+<Accordion title="Multiple simultaneous sessions">
+
+When running multiple tmux sessions at once, display the session name:
+
+```bash
+set -g @dracula-show-left-icon "#S"
+```
+
+Name your sessions meaningfully:
+
+```bash
+# Create named sessions
+tmux new-session -s work
+tmux new-session -s personal
+tmux new-session -s dev
+
+# Or rename an existing session
+tmux rename-session project-x
+
+# Create an alias for quick renaming
+alias trs='tmux rename-session'
+```
+
+</Accordion>
+
+<Accordion title="Static branding">
+
+Use static text for a consistent look:
+
+```bash
+set -g @dracula-show-left-icon "tmux"
+```
+
+Or use Unicode/Nerd Font symbols:
+
+```bash
+set -g @dracula-show-left-icon " "
+```
+
+</Accordion>
+
+<Accordion title="Combination formats">
+
+Create custom combinations that work for your workflow:
+
+```bash
+# Host with session and window
+set -g @dracula-show-left-icon "#h:#S:#W"
+
+# Session with time
+set -g @dracula-show-left-icon "#S | %H:%M"
+
+# Username and host
+set -g @dracula-show-left-icon "#(whoami)@#h"
+```
+
+</Accordion>
+
+## Complete example
+
+Here's a full configuration for a developer working on multiple machines:
+
+```bash
+# Show hostname and session name
+set -g @dracula-show-left-icon "#h | #S"
+
+# Add extra padding for readability
+set -g @dracula-left-icon-padding 2
+
+# Enable powerline for a polished look
+set -g @dracula-show-powerline true
+set -g @dracula-show-edge-icons true
+```
+
+Result: `  mycomputer | work  `
+
+## Tips
+
+<Tip>
+**Rename sessions quickly:** Create a shell alias for fast session renaming:
+
+```bash
+alias trs='tmux rename-session'
+```
+
+Then use: `trs my-project`
+</Tip>
+
+<Tip>
+**Keep it short:** The left icon appears on every window, so keep it concise to save status bar space for plugins.
+</Tip>
+
+<Warning>
+Format variables like `#h` and `#S` must be quoted when used in tmux configuration:
+
+```bash
+# Correct
+set -g @dracula-show-left-icon "#h"
+
+# Incorrect - shell will interpret #
+set -g @dracula-show-left-icon #h
+```
+</Warning>

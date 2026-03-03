@@ -1,0 +1,429 @@
+---
+title: System widgets
+description: Monitor system resources with CPU, RAM, battery, temperature, and uptime widgets
+---
+
+System widgets provide real-time monitoring of your system's resources and status.
+
+## CPU usage
+
+<Accordion title="cpu-usage">
+  Displays CPU usage as a percentage or load average.
+
+  ### Basic configuration
+
+  ```bash
+  set -g @dracula-plugins "cpu-usage"
+  ```
+
+  ### Options
+
+  <ParamField path="@dracula-cpu-display-load" type="boolean" default="false">
+    Display CPU load average instead of percentage. On Linux, shows load average over 1, 5, and 15 minutes (e.g., "1.2 0.8 0.5").
+  </ParamField>
+
+  <ParamField path="@dracula-cpu-usage-label" type="string" default="CPU">
+    Label displayed before the CPU usage value.
+  </ParamField>
+
+  <ParamField path="@dracula-refresh-rate" type="number" default="5">
+    Update interval in seconds.
+  </ParamField>
+
+  ### Label examples
+
+  ```bash
+  # Nerd Font icon
+  set -g @dracula-cpu-usage-label " "
+
+  # Other icon options:    󰍛 󰘚 󰻟 󰻠
+  ```
+
+  ### Usage examples
+
+  ```bash
+  # Show CPU percentage
+  set -g @dracula-plugins "cpu-usage"
+
+  # Show load average on Linux
+  set -g @dracula-plugins "cpu-usage"
+  set -g @dracula-cpu-display-load true
+
+  # Custom label with icon
+  set -g @dracula-cpu-usage-label "󰻠 "
+  ```
+</Accordion>
+
+## CPU architecture
+
+<Accordion title="cpu-arch">
+  Displays the CPU architecture (e.g., x86_64, arm64).
+
+  ### Basic configuration
+
+  ```bash
+  set -g @dracula-plugins "cpu-arch"
+  ```
+
+  ### Options
+
+  <ParamField path="@dracula-cpu-arch-label" type="string" default="">
+    Label displayed before the architecture.
+  </ParamField>
+
+  ### Label examples
+
+  ```bash
+  # Nerd Font icon
+  set -g @dracula-cpu-arch-label "󰍛 "
+  ```
+</Accordion>
+
+## RAM usage
+
+<Accordion title="ram-usage">
+  Displays current RAM usage as used/total (e.g., "4.2GB/16GB").
+
+  ### Basic configuration
+
+  ```bash
+  set -g @dracula-plugins "ram-usage"
+  ```
+
+  ### Options
+
+  <ParamField path="@dracula-ram-usage-label" type="string" default="RAM">
+    Label displayed before the RAM usage.
+  </ParamField>
+
+  ### Label examples
+
+  ```bash
+  # Nerd Font icon
+  set -g @dracula-ram-usage-label " "
+
+  # Other icon options:    󰍛 󰘚
+  ```
+
+  ### Usage examples
+
+  ```bash
+  # Default display
+  set -g @dracula-plugins "ram-usage"
+
+  # With custom icon
+  set -g @dracula-ram-usage-label " "
+  ```
+</Accordion>
+
+## Tmux RAM usage
+
+<Accordion title="tmux-ram-usage">
+  Displays the RAM currently used by tmux itself.
+
+  ### Basic configuration
+
+  ```bash
+  set -g @dracula-plugins "tmux-ram-usage"
+  ```
+
+  ### Options
+
+  <ParamField path="@dracula-tmux-ram-usage-label" type="string" default="">
+    Label displayed before the tmux RAM usage.
+  </ParamField>
+
+  ### Label examples
+
+  ```bash
+  # Nerd Font icon
+  set -g @dracula-tmux-ram-usage-label " "
+
+  # Other icon options:    󰍛 󰘚
+  ```
+</Accordion>
+
+## Battery
+
+<Accordion title="battery">
+  Displays battery charge level and charging status. Supports multiple batteries and Nerd Font status icons.
+
+  ### Basic configuration
+
+  ```bash
+  set -g @dracula-plugins "battery"
+  ```
+
+  ### Options
+
+  <ParamField path="@dracula-battery-label" type="string" default="♥">
+    Label displayed before battery information. Set to `false` to hide.
+  </ParamField>
+
+  <ParamField path="@dracula-show-battery-status" type="boolean" default="false">
+    Show Nerd Font icons indicating battery charge level and charging status.
+  </ParamField>
+
+  <ParamField path="@dracula-no-battery-label" type="string" default="AC">
+    Label shown when no battery is detected (desktop systems). Set to `false` to hide the widget entirely.
+  </ParamField>
+
+  <ParamField path="@dracula-battery-separator" type="string" default="; ">
+    Separator between multiple batteries.
+  </ParamField>
+
+  ### Battery status icons
+
+  When `@dracula-show-battery-status` is enabled:
+
+  **Discharging icons** (by charge level):
+  - 󰂎 0-9%
+  - 󰁺 10-19%
+  - 󰁻 20-29%
+  - 󰁼 30-39%
+  - 󰁽 40-49%
+  - 󰁾 50-59%
+  - 󰁿 60-69%
+  - 󰂀 70-79%
+  - 󰂁 80-89%
+  - 󰂂 90-99%
+  - 󰁹 100%
+
+  **Charging icons** (by charge level):
+  - 󰢟 0-9%
+  - 󰢜 10-19%
+  - 󰂆 20-29%
+  - 󰂇 30-39%
+  - 󰂈 40-49%
+  - 󰢝 50-59%
+  - 󰂉 60-69%
+  - 󰢞 70-79%
+  - 󰂊 80-89%
+  - 󰂋 90-99%
+  - 󰂅 100%
+
+  **Other states**:
+  -  AC power (not charging)
+  -  Unknown status
+  - 󰂃 Error reading percentage
+
+  ### Usage examples
+
+  ```bash
+  # Icon-only display with status indicators
+  set -g @dracula-battery-label false
+  set -g @dracula-show-battery-status true
+
+  # Multiple batteries with custom labels
+  set -g @dracula-battery-label "1:\n2:"
+  set -g @dracula-battery-separator "; "
+
+  # Desktop PC with no battery
+  set -g @dracula-no-battery-label " "
+
+  # Hide widget when no battery
+  set -g @dracula-no-battery-label false
+  ```
+</Accordion>
+
+## System temperature
+
+<Accordion title="sys-temp">
+  Displays the system temperature.
+
+  ### Basic configuration
+
+  ```bash
+  set -g @dracula-plugins "sys-temp"
+  ```
+
+  <Note>
+    Temperature monitoring availability depends on your system's hardware sensors and drivers.
+  </Note>
+</Accordion>
+
+## Uptime
+
+<Accordion title="uptime">
+  Shows how long the system has been running.
+
+  ### Basic configuration
+
+  ```bash
+  set -g @dracula-plugins "uptime"
+  ```
+
+  ### Options
+
+  <ParamField path="@dracula-uptime-label" type="string" default="">
+    Label displayed before the uptime.
+  </ParamField>
+
+  ### Label examples
+
+  ```bash
+  # Nerd Font icon
+  set -g @dracula-uptime-label "󱎫 "
+  ```
+</Accordion>
+
+## GPU usage
+
+<Accordion title="gpu-usage">
+  Displays GPU computational usage as a percentage.
+
+  ### Hardware support
+
+  - **Full support**: NVIDIA GPUs on Linux (requires official NVIDIA drivers)
+  - **Partial support**: Apple M-series chips on macOS, AMD and Intel GPUs on Linux
+
+  ### Basic configuration
+
+  ```bash
+  set -g @dracula-plugins "gpu-usage"
+  ```
+
+  ### Options
+
+  <ParamField path="@dracula-gpu-usage-label" type="string" default="GPU">
+    Label displayed before GPU usage.
+  </ParamField>
+
+  <ParamField path="@dracula-force-gpu" type="string" default="false">
+    Force the script to assume a specific GPU brand (e.g., "NVIDIA") if auto-detection fails.
+  </ParamField>
+
+  <ParamField path="@dracula-refresh-rate" type="number" default="5">
+    Update interval in seconds.
+  </ParamField>
+
+  ### Label examples
+
+  ```bash
+  # Nerd Font icon
+  set -g @dracula-gpu-usage-label "󰢮 "
+  ```
+
+  ### Usage examples
+
+  ```bash
+  # Auto-detect GPU
+  set -g @dracula-plugins "gpu-usage"
+
+  # Force NVIDIA detection
+  set -g @dracula-force-gpu "NVIDIA"
+  set -g @dracula-gpu-usage-label "󰢮 "
+  ```
+</Accordion>
+
+## GPU RAM usage
+
+<Accordion title="gpu-ram-usage">
+  Displays GPU video memory (VRAM) usage.
+
+  ### Basic configuration
+
+  ```bash
+  set -g @dracula-plugins "gpu-ram-usage"
+  ```
+
+  ### Options
+
+  <ParamField path="@dracula-gpu-vram-label" type="string" default="">
+    Label displayed before VRAM usage.
+  </ParamField>
+
+  <ParamField path="@dracula-gpu-vram-percent" type="boolean" default="false">
+    Display VRAM usage as percentage instead of gigabytes.
+  </ParamField>
+
+  <ParamField path="@dracula-gpu-vram-used-accuracy" type="string" default=".0f">
+    Decimal places for used VRAM (e.g., ".2f" for two decimal places).
+  </ParamField>
+
+  <ParamField path="@dracula-gpu-vram-total-accuracy" type="string" default=".0f">
+    Decimal places for total VRAM (e.g., ".1f" for one decimal place).
+  </ParamField>
+
+  <ParamField path="@dracula-force-gpu" type="string" default="false">
+    Force the script to assume a specific GPU brand.
+  </ParamField>
+
+  ### Usage examples
+
+  ```bash
+  # Display as gigabytes with 2 decimal places
+  set -g @dracula-plugins "gpu-ram-usage"
+  set -g @dracula-gpu-vram-used-accuracy ".2f"
+  set -g @dracula-gpu-vram-total-accuracy ".1f"
+
+  # Display as percentage
+  set -g @dracula-gpu-vram-percent true
+
+  # With custom label
+  set -g @dracula-gpu-vram-label "󰢮 "
+  ```
+</Accordion>
+
+## GPU power draw
+
+<Accordion title="gpu-power-draw">
+  Displays GPU power consumption.
+
+  ### Basic configuration
+
+  ```bash
+  set -g @dracula-plugins "gpu-power-draw"
+  ```
+
+  ### Options
+
+  <ParamField path="@dracula-gpu-power-label" type="string" default="">
+    Label displayed before power draw.
+  </ParamField>
+
+  <ParamField path="@dracula-gpu-power-percent" type="boolean" default="false">
+    Display power usage as percentage instead of watts.
+  </ParamField>
+
+  <ParamField path="@dracula-force-gpu" type="string" default="false">
+    Force the script to assume a specific GPU brand.
+  </ParamField>
+
+  ### Usage examples
+
+  ```bash
+  # Display in watts
+  set -g @dracula-plugins "gpu-power-draw"
+
+  # Display as percentage
+  set -g @dracula-gpu-power-percent true
+
+  # With custom label
+  set -g @dracula-gpu-power-label "󰢮 "
+  ```
+</Accordion>
+
+## Complete example
+
+```bash
+# Monitor all system resources
+set -g @dracula-plugins "cpu-usage ram-usage gpu-usage battery uptime"
+
+# Customize labels with Nerd Font icons
+set -g @dracula-cpu-usage-label "󰻠 "
+set -g @dracula-ram-usage-label " "
+set -g @dracula-gpu-usage-label "󰢮 "
+set -g @dracula-battery-label false
+set -g @dracula-show-battery-status true
+set -g @dracula-uptime-label "󱎫 "
+
+# Customize colors
+set -g @dracula-cpu-usage-colors "pink dark_gray"
+set -g @dracula-ram-usage-colors "cyan dark_gray"
+set -g @dracula-gpu-usage-colors "orange dark_gray"
+set -g @dracula-battery-colors "green dark_gray"
+
+# Adjust refresh rate
+set -g @dracula-refresh-rate 3
+```

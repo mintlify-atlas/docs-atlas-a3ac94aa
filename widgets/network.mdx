@@ -1,0 +1,271 @@
+---
+title: Network widgets
+description: Monitor network connectivity with status, bandwidth, public IP, ping, and VPN widgets
+---
+
+Network widgets provide real-time information about your network connectivity and performance.
+
+## Network status
+
+<Accordion title="network">
+  Displays one of three states: offline, ethernet connected, or Wi-Fi connected with SSID.
+
+  ### Basic configuration
+
+  ```bash
+  set -g @dracula-plugins "network"
+  ```
+
+  <Warning>
+    By default, this widget only displays the Wi-Fi network if it provides internet access. To show networks without internet, configure custom hosts.
+  </Warning>
+
+  ### Options
+
+  <ParamField path="@dracula-network-hosts" type="string" default="google.com github.com example.com">
+    Space-separated list of hosts to ping for checking connectivity. Use local IP addresses to detect networks without internet access.
+  </ParamField>
+
+  <ParamField path="@dracula-network-wifi-label" type="string" default="">
+    Label shown before Wi-Fi SSID.
+  </ParamField>
+
+  <ParamField path="@dracula-network-ethernet-label" type="string" default="Ethernet">
+    Label shown for ethernet connections.
+  </ParamField>
+
+  <ParamField path="@dracula-network-offline-label" type="string" default="Offline">
+    Label shown when no connection is available.
+  </ParamField>
+
+  ### Label examples
+
+  ```bash
+  # Nerd Font icons
+  set -g @dracula-network-wifi-label " "
+  set -g @dracula-network-ethernet-label "󰈀 Eth"
+  set -g @dracula-network-offline-label "󱍢 "
+
+  # Other icon options:
+  # Ethernet: 󰈀 󰒪 󰒍 󰌗 󰌘
+  # Offline: 󰖪  󱍢
+  # Wi-Fi:      󰖩  󰘊 󰒢
+  ```
+
+  ### Usage examples
+
+  ```bash
+  # Default (requires internet)
+  set -g @dracula-plugins "network"
+
+  # Show local networks without internet
+  set -g @dracula-network-hosts "192.168.1.1 10.0.0.1"
+
+  # Icon-based display
+  set -g @dracula-network-wifi-label " "
+  set -g @dracula-network-ethernet-label "󰈀 "
+  set -g @dracula-network-offline-label "󱍢 "
+  ```
+
+  ### Known issues
+
+  <Note>
+    If the `iw` command is only in root's PATH and not available to regular users, Wi-Fi connections may be incorrectly identified as ethernet connections.
+  </Note>
+</Accordion>
+
+## Network bandwidth
+
+<Accordion title="network-bandwidth">
+  Displays current upload and download speeds per second for a specific network interface.
+
+  ### Basic configuration
+
+  ```bash
+  set -g @dracula-plugins "network-bandwidth"
+  ```
+
+  ### Options
+
+  <ParamField path="@dracula-network-bandwidth" type="string" default="auto">
+    Network interface to monitor (e.g., "eth0", "wlan0", "eno0"). Common interfaces: `eth0` for wired, `wlan0` for wireless.
+  </ParamField>
+
+  <ParamField path="@dracula-network-bandwidth-show-interface" type="boolean" default="false">
+    Display the interface name alongside the speeds.
+  </ParamField>
+
+  <ParamField path="@dracula-network-bandwidth-interval" type="number" default="0">
+    Update interval in seconds. Default (0) checks as frequently as possible.
+  </ParamField>
+
+  ### Usage examples
+
+  ```bash
+  # Monitor specific interface
+  set -g @dracula-plugins "network-bandwidth"
+  set -g @dracula-network-bandwidth "wlan0"
+
+  # Show interface name with speeds
+  set -g @dracula-network-bandwidth-show-interface true
+
+  # Update every 5 seconds
+  set -g @dracula-network-bandwidth-interval 5
+  ```
+
+  <Tip>
+    Use `ip link show` or `ifconfig` to list available network interfaces on your system.
+  </Tip>
+</Accordion>
+
+## Public IP address
+
+<Accordion title="network-public-ip">
+  Displays your public IP address by querying ifconfig.me.
+
+  ### Basic configuration
+
+  ```bash
+  set -g @dracula-plugins "network-public-ip"
+  ```
+
+  ### Options
+
+  <ParamField path="@dracula-network-public-ip-label" type="string" default="">
+    Label displayed before the public IP address.
+  </ParamField>
+
+  ### Label examples
+
+  ```bash
+  # Nerd Font icon
+  set -g @dracula-network-public-ip-label "󰖟 "
+  ```
+
+  ### Usage examples
+
+  ```bash
+  # Display public IP
+  set -g @dracula-plugins "network-public-ip"
+
+  # With custom label
+  set -g @dracula-network-public-ip-label "󰖟 "
+  ```
+
+  <Note>
+    This widget makes an external HTTP request to ifconfig.me. It respects your refresh rate setting to avoid excessive requests.
+  </Note>
+</Accordion>
+
+## Network ping
+
+<Accordion title="network-ping">
+  Displays current ping latency to a specific server.
+
+  ### Basic configuration
+
+  ```bash
+  set -g @dracula-plugins "network-ping"
+  ```
+
+  ### Options
+
+  <ParamField path="@dracula-ping-server" type="string" default="google.com">
+    Server hostname or IP address to ping.
+  </ParamField>
+
+  <ParamField path="@dracula-ping-rate" type="number" default="5">
+    How often to send ping requests (in seconds).
+  </ParamField>
+
+  ### Usage examples
+
+  ```bash
+  # Ping default server (google.com)
+  set -g @dracula-plugins "network-ping"
+
+  # Ping custom server every 3 seconds
+  set -g @dracula-ping-server "1.1.1.1"
+  set -g @dracula-ping-rate 3
+
+  # Monitor local network gateway
+  set -g @dracula-ping-server "192.168.1.1"
+  ```
+</Accordion>
+
+## VPN status
+
+<Accordion title="network-vpn">
+  Displays whether a VPN connection is active. Fully supports Tailscale exit nodes on Linux and macOS.
+
+  ### Basic configuration
+
+  ```bash
+  set -g @dracula-plugins "network-vpn"
+  ```
+
+  ### Options
+
+  <ParamField path="@dracula-network-vpn-label" type="string" default="">
+    Label displayed before VPN information.
+  </ParamField>
+
+  <ParamField path="@dracula-network-vpn-verbose" type="boolean" default="false">
+    Show the VPN's IP address or Tailscale exit node name.
+  </ParamField>
+
+  ### Label examples
+
+  ```bash
+  # Nerd Font icon
+  set -g @dracula-network-vpn-label "󰌘 "
+  ```
+
+  ### Usage examples
+
+  ```bash
+  # Simple VPN status indicator
+  set -g @dracula-plugins "network-vpn"
+  set -g @dracula-network-vpn-label "󰌘 "
+
+  # Show VPN details
+  set -g @dracula-network-vpn-verbose true
+  ```
+
+  ### Supported VPN types
+
+  - Standard VPN connections (detected via network interfaces)
+  - Tailscale exit nodes (Linux and macOS)
+  - Most common VPN protocols (OpenVPN, WireGuard, etc.)
+</Accordion>
+
+## Complete example
+
+```bash
+# Comprehensive network monitoring
+set -g @dracula-plugins "network network-bandwidth network-ping network-vpn"
+
+# Customize network status labels
+set -g @dracula-network-wifi-label " "
+set -g @dracula-network-ethernet-label "󰈀 "
+set -g @dracula-network-offline-label "󱍢 "
+
+# Configure bandwidth monitoring
+set -g @dracula-network-bandwidth "wlan0"
+set -g @dracula-network-bandwidth-show-interface true
+set -g @dracula-network-bandwidth-interval 2
+
+# Configure ping monitoring
+set -g @dracula-ping-server "1.1.1.1"
+set -g @dracula-ping-rate 5
+
+# Configure VPN monitoring
+set -g @dracula-network-vpn-label "󰌘 "
+set -g @dracula-network-vpn-verbose true
+
+# Customize colors
+set -g @dracula-network-colors "cyan dark_gray"
+set -g @dracula-network-bandwidth-colors "pink dark_gray"
+set -g @dracula-network-ping-colors "green dark_gray"
+set -g @dracula-network-vpn-colors "orange dark_gray"
+```

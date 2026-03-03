@@ -1,0 +1,238 @@
+---
+title: Installation
+description: Install Dracula for tmux using tpm or Nix package manager
+---
+
+# Installation
+
+Dracula for tmux can be installed using either tpm (Tmux Plugin Manager) or Nix. Choose the method that best fits your setup.
+
+## Install with tpm (recommended)
+
+The Tmux Plugin Manager (tpm) is the easiest way to install and manage tmux plugins, including automatic updates.
+
+### Prerequisites
+
+First, install tpm if you haven't already:
+
+```bash
+git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
+```
+
+### Installation steps
+
+<Steps>
+  <Step title="Add plugin to tmux configuration">
+    Open your `~/.tmux.conf` file and add the Dracula plugin:
+
+    ```bash
+    set -g @plugin 'dracula/tmux'
+    ```
+
+    <Note>
+    Add any configuration options **below** this line in your tmux config. Configuration must come after the plugin declaration.
+    </Note>
+  </Step>
+
+  <Step title="Ensure tpm is initialized">
+    Make sure the following line is at the **bottom** of your `~/.tmux.conf`:
+
+    ```bash
+    run -b '~/.tmux/plugins/tpm/tpm'
+    ```
+
+    This line must be the last line in your configuration file.
+  </Step>
+
+  <Step title="Reload tmux configuration">
+    If tmux is already running, reload the configuration:
+
+    ```bash
+    tmux source ~/.tmux.conf
+    ```
+
+    Or press `prefix + :` then type `source ~/.tmux.conf` and press Enter.
+  </Step>
+
+  <Step title="Install the plugin">
+    Install Dracula using the tpm install command:
+
+    - Press `prefix + I` (capital I)
+    - Default prefix is `Ctrl+b`
+    - Wait a few seconds for the installation to complete
+
+    <Tip>
+    You should see a message indicating the plugin was installed successfully.
+    </Tip>
+  </Step>
+</Steps>
+
+### Example configuration
+
+Here's a complete example of a minimal `~/.tmux.conf` with Dracula:
+
+```bash
+# Enable mouse support
+set -g mouse on
+
+# Set 256 color terminal
+set -g default-terminal "screen-256color"
+
+# Dracula theme
+set -g @plugin 'dracula/tmux'
+
+# Dracula configuration
+set -g @dracula-show-powerline true
+set -g @dracula-plugins "cpu-usage ram-usage"
+set -g @dracula-show-left-icon session
+
+# Initialize tpm (keep this line at the very bottom)
+run -b '~/.tmux/plugins/tpm/tpm'
+```
+
+### Updating the theme
+
+To update Dracula and other tpm plugins:
+
+- Press `prefix + U` (capital U)
+- Select the plugins to update
+- Press Enter
+
+<Note>
+You can update all plugins at once by selecting "all" in the update menu.
+</Note>
+
+## Install with Nix
+
+If you're using NixOS or home-manager, you can install Dracula for tmux declaratively.
+
+### Using home-manager
+
+<Steps>
+  <Step title="Add to home-manager configuration">
+    Add the following to your home-manager configuration:
+
+    ```nix
+    programs.tmux = {
+      enable = true;
+      clock24 = true;
+      plugins = with pkgs.tmuxPlugins; [
+        sensible
+        yank
+        {
+          plugin = dracula;
+          extraConfig = ''
+            set -g @dracula-show-battery false
+            set -g @dracula-show-powerline true
+            set -g @dracula-refresh-rate 10
+          '';
+        }
+      ];
+
+      extraConfig = ''
+        set -g mouse on
+      '';
+    };
+    ```
+  </Step>
+
+  <Step title="Apply the configuration">
+    Run home-manager to apply the configuration:
+
+    ```bash
+    home-manager switch
+    ```
+
+    The theme will be automatically activated.
+  </Step>
+</Steps>
+
+<Note>
+When using Nix, you don't need to manually activate the theme. The "Activating theme" section for tpm doesn't apply here.
+</Note>
+
+### Nix configuration options
+
+All Dracula configuration options work in the `extraConfig` block:
+
+```nix
+{
+  plugin = dracula;
+  extraConfig = ''
+    # Enable plugins
+    set -g @dracula-plugins "cpu-usage gpu-usage ram-usage"
+    
+    # Powerline configuration
+    set -g @dracula-show-powerline true
+    set -g @dracula-show-flags true
+    
+    # Customize colors
+    set -g @dracula-cpu-usage-colors "pink dark_gray"
+    
+    # Refresh rate
+    set -g @dracula-refresh-rate 5
+  '';
+}
+```
+
+## Verifying installation
+
+After installation, you should see:
+
+1. The status bar background changes to the Dracula color scheme
+2. The left icon appears (default is a session name)
+3. Any enabled plugins display on the right side of the status bar
+
+<Warning>
+If the theme doesn't appear, make sure:
+- Your terminal supports 256 colors
+- tpm initialization line is at the bottom of `~/.tmux.conf`
+- You've reloaded the tmux configuration
+- You've run the install command (`prefix + I`)
+</Warning>
+
+## Troubleshooting
+
+### Theme not loading
+
+1. Check that tpm is installed:
+   ```bash
+   ls ~/.tmux/plugins/tpm
+   ```
+
+2. Verify plugin declaration in `~/.tmux.conf`:
+   ```bash
+   grep "dracula/tmux" ~/.tmux.conf
+   ```
+
+3. Check tpm initialization:
+   ```bash
+   tail -1 ~/.tmux.conf
+   ```
+   Should show: `run -b '~/.tmux/plugins/tpm/tpm'`
+
+### Icons not displaying
+
+If you see strange characters instead of icons:
+
+1. Install a [Nerd Font](https://www.nerdfonts.com/) or [Powerline font](https://github.com/powerline/fonts)
+2. Configure your terminal to use the patched font
+3. Reload tmux
+
+### Colors look wrong
+
+Ensure your terminal supports 256 colors:
+
+```bash
+set -g default-terminal "screen-256color"
+# or
+set -g default-terminal "tmux-256color"
+```
+
+Add this line before the plugin declaration in your `~/.tmux.conf`.
+
+## Next steps
+
+<Card title="Quick start" icon="rocket" href="/quickstart">
+  Learn how to configure and customize your new theme
+</Card>

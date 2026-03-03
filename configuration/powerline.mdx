@@ -1,0 +1,195 @@
+---
+title: Powerline configuration
+description: Enable and customize powerline symbols, separators, and edge icons for Dracula tmux
+---
+
+## Overview
+
+Powerline gives your tmux status bar a sleek, modern look with angled separators between sections. The Dracula theme provides extensive powerline customization options.
+
+## Enable powerline
+
+Turn on powerline symbols to use angled separators between plugins:
+
+<ParamField path="@dracula-show-powerline" type="boolean" default="false">
+  Enable powerline symbols for the status bar. This creates the signature angled appearance between plugins.
+</ParamField>
+
+```bash
+set -g @dracula-show-powerline true
+```
+
+## Edge icons
+
+Edge icons add powerline-style caps to the far left and right of your status bar:
+
+<ParamField path="@dracula-show-edge-icons" type="boolean" default="false">
+  Enable edge icons at the beginning and end of the status bar for a complete powerline appearance.
+</ParamField>
+
+```bash
+set -g @dracula-show-edge-icons true
+```
+
+<Tip>
+For the full powerline effect, enable both powerline symbols and edge icons together.
+</Tip>
+
+## Custom separators
+
+You can customize the powerline separator symbols to match your preferences:
+
+<ParamField path="@dracula-show-left-sep" type="string" default="">
+  The separator symbol displayed on the left side of each plugin.
+  
+  Must be a Nerd Font or Unicode symbol that your terminal can render.
+</ParamField>
+
+<ParamField path="@dracula-show-right-sep" type="string" default="">
+  The separator symbol displayed on the right side of each plugin.
+  
+  Can be set to any symbol you like as a separator.
+</ParamField>
+
+<CodeGroup>
+
+```bash Default powerline symbols
+# Default right-pointing arrow
+set -g @dracula-show-left-sep 
+
+# Default left-pointing arrow
+set -g @dracula-show-right-sep 
+```
+
+```bash Alternative powerline symbols
+# Thin arrows
+set -g @dracula-show-left-sep 
+set -g @dracula-show-right-sep 
+```
+
+```bash Rounded separators
+# Rounded powerline style
+set -g @dracula-show-left-sep 
+set -g @dracula-show-right-sep 
+```
+
+```bash Flame separators
+# Fire/flame style
+set -g @dracula-show-left-sep 
+set -g @dracula-show-right-sep 
+```
+
+</CodeGroup>
+
+<Note>
+These symbols require a [Nerd Font](https://www.nerdfonts.com/) to display correctly. Make sure your terminal is configured to use a Nerd Font.
+</Note>
+
+## Transparent background
+
+Create a floating appearance by making the powerline background transparent:
+
+<ParamField path="@dracula-transparent-powerline-bg" type="boolean" default="false">
+  Make the powerline background transparent, allowing your terminal background to show through.
+  
+  This creates a "floating" effect for your status bar plugins.
+</ParamField>
+
+```bash
+set -g @dracula-transparent-powerline-bg true
+```
+
+### Inverse divider
+
+When using a transparent background, the left separator symbol is inverted. You can customize this:
+
+<ParamField path="@dracula-inverse-divider" type="string" default="">
+  The inverted divider symbol used with transparent backgrounds.
+  
+  This symbol appears on the left side of plugins when transparency is enabled.
+</ParamField>
+
+```bash
+set -g @dracula-transparent-powerline-bg true
+
+# Customize the inverse divider
+set -g @dracula-inverse-divider 
+```
+
+## Complete powerline examples
+
+<Accordion title="Classic powerline setup">
+
+```bash
+# Enable powerline with default arrows
+set -g @dracula-show-powerline true
+set -g @dracula-show-edge-icons true
+```
+
+This creates the classic powerline look with angled separators and edge caps.
+
+</Accordion>
+
+<Accordion title="Transparent powerline">
+
+```bash
+# Enable powerline with transparent background
+set -g @dracula-show-powerline true
+set -g @dracula-show-edge-icons true
+set -g @dracula-transparent-powerline-bg true
+```
+
+This creates a floating effect where plugins appear to hover over your terminal background.
+
+</Accordion>
+
+<Accordion title="Custom rounded powerline">
+
+```bash
+# Use rounded separators instead of angled
+set -g @dracula-show-powerline true
+set -g @dracula-show-edge-icons true
+set -g @dracula-show-left-sep 
+set -g @dracula-show-right-sep 
+```
+
+This creates a softer, rounded appearance for your status bar.
+
+</Accordion>
+
+<Accordion title="Minimal powerline with custom symbols">
+
+```bash
+# Thin separators for a subtle look
+set -g @dracula-show-powerline true
+set -g @dracula-show-left-sep 
+set -g @dracula-show-right-sep 
+
+# Transparent background for minimal appearance
+set -g @dracula-transparent-powerline-bg true
+set -g @dracula-inverse-divider 
+```
+
+This creates a more subtle powerline effect with thin separators.
+
+</Accordion>
+
+## Troubleshooting
+
+<Warning>
+If powerline symbols don't display correctly:
+
+1. Verify you're using a Nerd Font in your terminal
+2. Check that your terminal supports Unicode
+3. Try a different powerline symbol from the examples above
+4. Ensure your terminal's font fallback settings are correct
+</Warning>
+
+## Visual comparison
+
+| Configuration | Appearance |
+|---------------|------------|
+| No powerline | `plugin1 plugin2 plugin3` |
+| With powerline | `plugin1  plugin2  plugin3` |
+| Transparent powerline | `plugin1  plugin2  plugin3` (floating) |
+| With edge icons | ` plugin1  plugin2  plugin3 ` |

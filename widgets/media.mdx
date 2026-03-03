@@ -1,0 +1,357 @@
+---
+title: Media widgets
+description: Display currently playing music from Spotify, MPD, and other media players
+---
+
+Media widgets show information about currently playing music and provide optional remote control functionality.
+
+## Spotify TUI
+
+<Accordion title="spotify-tui">
+  Displays music information from spotify-tui (spt). Requires spotify-tui to be installed.
+
+  ### Basic configuration
+
+  ```bash
+  set -g @dracula-plugins "spotify-tui"
+  ```
+
+  ### Requirements
+
+  <Note>
+    This widget requires [spotify-tui](https://github.com/Rigellute/spotify-tui) to be installed and configured.
+  </Note>
+
+  ### Options
+
+  <ParamField path="@dracula-spotify-tui-format" type="string" default="%f %s %t - %a">
+    Display format using spotify-tui format specifiers:
+    - `%f` - Flags (playing/paused status)
+    - `%s` - Playback state
+    - `%t` - Track title
+    - `%a` - Artist name
+    - `%b` - Album name
+    - `%p` - Current position
+    - `%d` - Track duration
+  </ParamField>
+
+  <ParamField path="@dracula-spotify-tui-max-len" type="number" default="0">
+    Maximum length of the displayed text. Set to 0 for unlimited length.
+  </ParamField>
+
+  <ParamField path="@dracula-refresh-rate" type="number" default="5">
+    Update interval in seconds.
+  </ParamField>
+
+  ### Usage examples
+
+  ```bash
+  # Default format
+  set -g @dracula-plugins "spotify-tui"
+
+  # Custom format (artist - title)
+  set -g @dracula-spotify-tui-format "%a - %t"
+
+  # Limit display length
+  set -g @dracula-spotify-tui-max-len 40
+
+  # Update more frequently
+  set -g @dracula-refresh-rate 2
+  ```
+</Accordion>
+
+## MPC
+
+<Accordion title="mpc">
+  Displays music information from MPD (Music Player Daemon) via mpc.
+
+  ### Basic configuration
+
+  ```bash
+  set -g @dracula-plugins "mpc"
+  ```
+
+  ### Requirements
+
+  <Note>
+    This widget requires [MPD](https://www.musicpd.org/) and [mpc](https://www.musicpd.org/clients/mpc/) to be installed and configured.
+  </Note>
+
+  ### Options
+
+  <ParamField path="@dracula-mpc-format" type="string" default="%title% - %artist%">
+    Display format using mpc format specifiers:
+    - `%title%` - Track title
+    - `%artist%` - Artist name
+    - `%album%` - Album name
+    - `%track%` - Track number
+    - `%time%` - Track duration
+    - `%file%` - File path
+    - `%position%` - Position in playlist
+  </ParamField>
+
+  <ParamField path="@dracula-refresh-rate" type="number" default="5">
+    Update interval in seconds.
+  </ParamField>
+
+  ### Usage examples
+
+  ```bash
+  # Default format
+  set -g @dracula-plugins "mpc"
+
+  # Show track number and title
+  set -g @dracula-mpc-format "%track%. %title%"
+
+  # Show all details
+  set -g @dracula-mpc-format "%artist% - %title% [%album%]"
+  ```
+</Accordion>
+
+## Playerctl
+
+<Accordion title="playerctl">
+  Displays music information from any MPRIS-compatible media player via playerctl.
+
+  ### Basic configuration
+
+  ```bash
+  set -g @dracula-plugins "playerctl"
+  ```
+
+  ### Requirements
+
+  <Note>
+    This widget requires [playerctl](https://github.com/altdesktop/playerctl) to be installed. Works with Spotify, VLC, Chrome, Firefox, and other MPRIS-compatible players.
+  </Note>
+
+  ### Options
+
+  <ParamField path="@dracula-playerctl-format" type="string" default="►  {{ artist }} - {{ title }}">
+    Display format using playerctl format syntax:
+    - `{{ artist }}` - Artist name
+    - `{{ title }}` - Track title
+    - `{{ album }}` - Album name
+    - `{{ status }}` - Playback status
+    - `{{ position }}` - Current position
+    - `{{ duration }}` - Track duration
+    - `{{ playerName }}` - Player name
+  </ParamField>
+
+  ### Usage examples
+
+  ```bash
+  # Default format with play icon
+  set -g @dracula-plugins "playerctl"
+
+  # Show player name
+  set -g @dracula-playerctl-format "{{ playerName }}: {{ title }}"
+
+  # Detailed format
+  set -g @dracula-playerctl-format "{{ artist }} - {{ title }} [{{ album }}]"
+  ```
+</Accordion>
+
+## macOS player
+
+<Accordion title="mac-player">
+  Displays music from native macOS media players with optional remote control.
+
+  ### Basic configuration
+
+  ```bash
+  set -g @dracula-plugins "mac-player"
+  ```
+
+  ### Supported players
+
+  **Native players**:
+  - Spotify
+  - Apple Music
+
+  **Browser players** (requires Google Chrome or Safari):
+  - youtube.com/watch
+  - open.spotify.com
+
+  <Note>
+    For browser players, the active tab must match one of the supported URLs.
+  </Note>
+
+  ### Options
+
+  <ParamField path="@dracula-mac-player-play-icon" type="string" default="♪ ">
+    Icon displayed when music is playing.
+  </ParamField>
+
+  <ParamField path="@dracula-mac-player-pause-icon" type="string" default="❚❚ ">
+    Icon displayed when music is paused.
+  </ParamField>
+
+  <ParamField path="@dracula-mac-player-length" type="number" default="25">
+    Maximum length of the displayed text.
+  </ParamField>
+
+  <ParamField path="@dracula-mac-player-remote" type="boolean" default="false">
+    Enable remote control functionality.
+  </ParamField>
+
+  <ParamField path="@dracula-mac-player-app" type="string" default="">
+    Specify which app to control: "Music" or "Spotify".
+  </ParamField>
+
+  ### Remote control options
+
+  <ParamField path="@dracula-mac-player-remote-play-pause" type="string" default="P">
+    Key binding for play/pause (used with prefix).
+  </ParamField>
+
+  <ParamField path="@dracula-mac-player-remote-back" type="string" default="R">
+    Key binding for back/previous track (used with prefix).
+  </ParamField>
+
+  <ParamField path="@dracula-mac-player-remote-next" type="string" default="N">
+    Key binding for next track (used with prefix).
+  </ParamField>
+
+  ### Usage examples
+
+  ```bash
+  # Basic display
+  set -g @dracula-plugins "mac-player"
+  set -g @dracula-mac-player-length 30
+
+  # Enable remote control for Spotify
+  set -g @dracula-mac-player-remote true
+  set -g @dracula-mac-player-app "Spotify"
+
+  # Custom icons and keybinds
+  set -g @dracula-mac-player-play-icon "▶ "
+  set -g @dracula-mac-player-pause-icon "⏸ "
+  set -g @dracula-mac-player-remote-play-pause "Space"
+  set -g @dracula-mac-player-remote-next "."
+  set -g @dracula-mac-player-remote-back ","
+  ```
+
+  ### Default keybinds
+
+  When remote control is enabled:
+  - `<prefix> + P` - Play/Pause
+  - `<prefix> + R` - Back to position 0/previous track
+  - `<prefix> + N` - Next track
+</Accordion>
+
+## Spotify player (spr)
+
+<Accordion title="spr">
+  Displays music information from spotify-player with optional remote control.
+
+  ### Basic configuration
+
+  ```bash
+  set -g @dracula-plugins "spr"
+  ```
+
+  ### Requirements
+
+  <Note>
+    This widget requires [spotify-player](https://github.com/aome510/spotify-player) to be installed. For remote control, install [spotify-player-daemon](https://github.com/aome510/spotify-player#daemon).
+  </Note>
+
+  ### Options
+
+  <ParamField path="@dracula-spr-play-icon" type="string" default="♪ ">
+    Icon displayed when music is playing.
+  </ParamField>
+
+  <ParamField path="@dracula-spr-pause-icon" type="string" default="❚❚ ">
+    Icon displayed when music is paused.
+  </ParamField>
+
+  <ParamField path="@dracula-spr-remote" type="boolean" default="false">
+    Enable remote control functionality (requires spotify-player-daemon).
+  </ParamField>
+
+  <ParamField path="@dracula-refresh-rate" type="number" default="5">
+    Update interval in seconds.
+  </ParamField>
+
+  ### Remote control options
+
+  <ParamField path="@dracula-spr-remote-play-pause" type="string" default="P">
+    Key binding for play/pause (used with prefix).
+  </ParamField>
+
+  <ParamField path="@dracula-spr-remote-back" type="string" default="R">
+    Key binding for back/previous track (used with prefix).
+  </ParamField>
+
+  <ParamField path="@dracula-spr-remote-next" type="string" default="N">
+    Key binding for next track (used with prefix).
+  </ParamField>
+
+  ### Usage examples
+
+  ```bash
+  # Basic display
+  set -g @dracula-plugins "spr"
+
+  # Enable remote control
+  set -g @dracula-spr-remote true
+
+  # Custom icons and keybinds
+  set -g @dracula-spr-play-icon "▶ "
+  set -g @dracula-spr-pause-icon "⏸ "
+  set -g @dracula-spr-remote-play-pause "p"
+  set -g @dracula-spr-remote-next "n"
+  set -g @dracula-spr-remote-back "b"
+
+  # Faster updates
+  set -g @dracula-refresh-rate 2
+  ```
+
+  ### Default keybinds
+
+  When remote control is enabled:
+  - `<prefix> + P` - Play/Pause
+  - `<prefix> + R` - Back to position 0/previous track
+  - `<prefix> + N` - Next track
+
+  <Warning>
+    The remote control feature may limit widget display on macOS.
+  </Warning>
+</Accordion>
+
+## Complete example
+
+```bash
+# Spotify player with remote control
+set -g @dracula-plugins "spr"
+
+# Enable remote control
+set -g @dracula-spr-remote true
+
+# Custom icons
+set -g @dracula-spr-play-icon "▶ "
+set -g @dracula-spr-pause-icon "⏸ "
+
+# Custom keybinds (Vim-style)
+set -g @dracula-spr-remote-play-pause "Space"
+set -g @dracula-spr-remote-next "l"
+set -g @dracula-spr-remote-back "h"
+
+# Update every 2 seconds
+set -g @dracula-refresh-rate 2
+
+# Styling
+set -g @dracula-spr-colors "pink dark_gray"
+```
+
+## Tips for media widgets
+
+<Tip>
+  Only enable one media widget at a time unless you use multiple music players simultaneously. Each widget checks for its specific player and displays nothing if the player isn't running.
+</Tip>
+
+<Tip>
+  Use shorter format strings or set maximum lengths to prevent long song titles from taking too much status bar space.
+</Tip>

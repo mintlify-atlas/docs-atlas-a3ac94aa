@@ -1,0 +1,75 @@
+---
+title: Color theming
+description: Customize widget colors and apply color themes to your tmux status bar
+---
+
+The Dracula tmux theme allows you to customize colors for individual widgets or apply complete color themes to match your preferred aesthetic.
+
+## Color customization
+
+You can customize colors in two ways:
+
+1. **Override color variables** - Change the default Dracula color palette
+2. **Per-widget colors** - Set specific colors for individual widgets
+
+## Default Dracula colors
+
+The Dracula theme uses the following color palette by default:
+
+<CodeGroup>
+```bash Better readability
+set -g @dracula-colors "
+# Dracula Color Pallette
+white='#f8f8f2'
+gray='#44475a'
+dark_gray='#282a36'
+light_purple='#bd93f9'
+dark_purple='#6272a4'
+cyan='#8be9fd'
+green='#50fa7b'
+orange='#ffb86c'
+red='#ff5555'
+pink='#ff79c6'
+yellow='#f1fa8c'
+"
+```
+
+```bash Saving space
+set -g @dracula-colors " white='#f8f8f2' gray='#44475a' dark_gray='#282a36' light_purple='#bd93f9' dark_purple='#6272a4' cyan='#8be9fd' green='#50fa7b' orange='#ffb86c' red='#ff5555' pink='#ff79c6' yellow='#f1fa8c' "
+```
+</CodeGroup>
+
+<Note>
+You can override these default colors by setting the `@dracula-colors` option in your tmux configuration.
+</Note>
+
+## Available themes
+
+The following pre-configured themes are available:
+
+- **[Catppuccin](/theming/catppuccin)** - Soothing pastel theme with multiple variants
+- **[Gruvbox](/theming/gruvbox)** - Retro groove color scheme with warm tones
+- **[Tomorrow Night](/theming/tomorrow-night)** - Clean, minimalist theme family
+
+## Using the @dracula-colors option
+
+The `@dracula-colors` option accepts color variable definitions. You can:
+
+- Override existing Dracula colors
+- Add new color variables
+- Format as multiline for readability or single-line to save space
+
+<Tip>
+Put each variable on a new line for better readability, or use a single line to save space in your configuration file.
+</Tip>
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Custom colors" icon="palette" href="/theming/custom-colors">
+    Learn how to override colors and customize individual widgets
+  </Card>
+  <Card title="Apply a theme" icon="paintbrush" href="/theming/catppuccin">
+    Browse pre-configured color themes
+  </Card>
+</CardGroup>
